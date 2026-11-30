@@ -83,14 +83,14 @@ def day_picks(date: str, live: bool):
     orig = L.pending_from_sbr
     L.pending_from_sbr = lambda d: slate
     try:
-        R = L.run_card(date, None, engine="v3", card_engine="venue")       # parlay (park-factor engine)
-        Rs = L.run_card(date, None, engine="v3", card_engine="locked")     # straights (locked engine)
+        # parlay from the park-factor engine; R["main"] (straights) is always the locked engine's
+        R = L.run_card(date, None, engine="v3", card_engine="venue")
     finally:
         L.pending_from_sbr = orig
     if "error" in R:
         return [], None
     fin = lambda a, h: finals.get((a, h), np.nan)
-    M = Rs["main"]
+    M = R["main"]
     S = M[M.eligible & (M.p_best >= FLOOR)].sort_values("p_best", ascending=False).head(TOP)
     straights = []
     for _, r in S.iterrows():
