@@ -139,10 +139,14 @@ def main():
     ap.add_argument("--today", required=True)
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--out", default=str(ROOT / "reports" / "recent_picks.json"))
+    ap.add_argument("--shard", default="0/1", help="k/n: run only every n-th day starting at k (parallel runs)")
     a = ap.parse_args()
+    k0, n = (int(x) for x in a.shard.split("/"))
     T = pd.Timestamp(a.today)
     out = {"today": a.today, "days": []}
     for k in range(a.days, -1, -1):
+        if (a.days - k) % n != k0:
+            continue
         d = (T - pd.Timedelta(days=k)).strftime("%Y-%m-%d")
         s, p = day_picks(d, live=(k == 0))
         out["days"].append({"date": d, "straights": s, "parlay": p})
