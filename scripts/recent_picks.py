@@ -6,7 +6,8 @@ Each past day is rebuilt exactly as it would have been that morning: run_card() 
 before the date as history; the day's games enter as an unplayed slate (their final scores are
 read afterwards only to grade). Stakes: $100 a straight bet, $100 a parlay, no doubling.
 
-usage: python scripts/recent_picks.py --today 2026-11-30 --days 14 [--update]
+usage: python scripts/recent_picks.py --today 2026-11-30 --days 14 [--shard k/n]
+       python scripts/recent_picks.py --render saved.json        # report from merged shard output
 """
 from __future__ import annotations
 
@@ -43,7 +44,8 @@ def slate_all(date: str) -> tuple[pd.DataFrame, dict]:
     for r in sbr_live._rows(tot) if tot.exists() else []:
         gv = r["gameView"]
         key = (gv["awayTeam"]["fullName"], gv["homeTeam"]["fullName"])
-        if str(gv.get("gameStatusText", "")).startswith("Final"):
+        status = str(gv.get("gameStatusText", ""))
+        if status.startswith("Final") or status == "End":       # a few finished games read "End"
             hs, as_ = gv.get("homeTeamScore"), gv.get("awayTeamScore")
             if hs is not None and as_ is not None:
                 finals[key] = float(hs) + float(as_)
@@ -134,13 +136,83 @@ def day_picks(date: str, live: bool):
     return straights, parlay
 
 
+def render(D: dict) -> str:
+    """Markdown: today's picks, the replay's summary, each day, and every bet."""
+    today = D["today"]
+    past = [d for d in D["days"] if d["date"] < today]
+    now = [d for d in D["days"] if d["date"] == today]
+    st = pd.DataFrame([s for d in past for s in d["straights"]])
+    pa = pd.DataFrame([d["parlay"] for d in past if d["parlay"]])
+    fmt = lambda v: "pending" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.0f}"
+    out = [f"# NCAAB picks: {today}, and the replay of the {len(past)} days before\n",
+           f"Rule: best {TOP} straight bets a day (locked v3 engine, P >= {FLOOR:.0%}, best opening line and price "
+           "across books) plus the day's 2.5+ parlay (park-factor engine). Each past day was rebuilt from data before "
+           f"that date only, then graded on the final score. ${UNIT:.0f} a bet, no doubling. Parlay legs on alternate "
+           "lines are priced by the engine's estimate of the book, so parlay payouts are approximate.\n"]
+    if now:
+        d = now[0]
+        out.append(f"## Today ({today})\n")
+        out.append("| kind | game | bet | opener | price | model P |\n|---|---|---|---|---|---|")
+        for s in d["straights"]:
+            out.append(f"| straight | {s['game']} | {s['bet']} | {s['opener']:.1f} | {s['price']:.3f} ({s['book']}) | "
+                       f"{s['p']:.1%} |")
+        if d["parlay"]:
+            p = d["parlay"]
+            for l in p["legs"]:
+                out.append(f"| parlay leg | {l['game']} | {l['bet']} | {l['opener']:.1f} | "
+                           f"~{l['odds']:.2f}{'' if l['main_line'] else ' (alt, est.)'} | {l['p']:.1%} |")
+            out.append(f"\nParlay: combined ~{p['odds']:.2f}, model chance both win {p['p_joint']:.1%}.\n")
+    if not past:
+        return "\n".join(out) + "\n"
+    tot = st.pnl.sum() + (pa.pnl.sum() if len(pa) else 0)
+    out.append(f"## Replay {past[0]['date']} to {past[-1]['date']}\n")
+    out.append("| | bets | won | lost | push/pending | profit | per $ staked |\n|---|---|---|---|---|---|---|")
+    for name, X in (("straight bets", st), ("parlays", pa)):
+        if not len(X):
+            continue
+        w, l = (X.result == "won").sum(), (X.result == "lost").sum()
+        out.append(f"| {name} | {len(X)} | {w} | {l} | {len(X) - w - l} | ${X.pnl.sum():,.0f} | "
+                   f"{X.pnl.sum() / (UNIT * (w + l)):+.1%} |")
+    out.append(f"\nTotal: ${tot:,.0f}.\n\n| date | straights | straight $ | parlay | parlay $ | day $ | running $ |\n"
+               "|---|---|---|---|---|---|---|")
+    run = 0.0
+    for d in past:
+        s = pd.DataFrame(d["straights"])
+        p = d["parlay"]
+        sp = s.pnl.sum() if len(s) else 0.0
+        pp = p["pnl"] if p else 0.0
+        run += sp + pp
+        rec = f"{(s.result == 'won').sum()}-{(s.result == 'lost').sum()}" if len(s) else "-"
+        out.append(f"| {d['date']} | {rec} | {sp:+.0f} | {p['result'] + ' @ ' + format(p['odds'], '.2f') if p else '-'} | "
+                   f"{pp:+.0f} | {sp + pp:+.0f} | {run:+.0f} |")
+    out.append("\n## Every bet\n\n| date | kind | game | bet | opener | price | model P | final total | result | $ |\n"
+               "|---|---|---|---|---|---|---|---|---|---|")
+    for d in past:
+        for s in d["straights"]:
+            out.append(f"| {d['date']} | straight | {s['game']} | {s['bet']} | {s['opener']:.1f} | {s['price']:.3f} | "
+                       f"{s['p']:.1%} | {fmt(s['final'])} | {s['result']} | {s['pnl']:+.0f} |")
+        if d["parlay"]:
+            p = d["parlay"]
+            for i, l in enumerate(p["legs"]):
+                out.append(f"| {d['date']} | parlay leg {i + 1} | {l['game']} | {l['bet']} | {l['opener']:.1f} | "
+                           f"~{l['odds']:.2f} | {l['p']:.1%} | {fmt(l['final'])} | {l['result']} | "
+                           f"{'' if i == 0 else format(p['pnl'], '+.0f') + ' (parlay ' + p['result'] + ')'} |")
+    return "\n".join(out) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--today", required=True)
+    ap.add_argument("--render", help="only write the markdown report from a saved JSON")
+    ap.add_argument("--today")
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--out", default=str(ROOT / "reports" / "recent_picks.json"))
     ap.add_argument("--shard", default="0/1", help="k/n: run only every n-th day starting at k (parallel runs)")
     a = ap.parse_args()
+    if a.render:
+        md = ROOT / "reports" / "recent_picks.md"
+        md.write_text(render(json.loads(Path(a.render).read_text())))
+        print(f"wrote {md}")
+        return
     k0, n = (int(x) for x in a.shard.split("/"))
     T = pd.Timestamp(a.today)
     out = {"today": a.today, "days": []}
@@ -157,6 +229,9 @@ def main():
               flush=True)
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print(f"wrote {a.out}")
+    if n == 1:
+        (ROOT / "reports" / "recent_picks.md").write_text(render(out))
+        print(f"wrote {ROOT / 'reports' / 'recent_picks.md'}")
 
 
 if __name__ == "__main__":

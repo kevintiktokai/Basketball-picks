@@ -1,0 +1,1440 @@
+{
+ "today": "2026-11-30",
+ "days": [
+  {
+   "date": "2026-11-16",
+   "straights": [
+    {
+     "date": "2026-11-16",
+     "kind": "straight",
+     "game": "Eastern Kentucky Colonels @ Kent State Golden Flashes",
+     "bet": "OVER 157.5",
+     "opener": 158.5,
+     "price": 1.87,
+     "book": "draftkings",
+     "p": 0.562,
+     "final": 114.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "straight",
+     "game": "Jacksonville Dolphins @ Georgia Bulldogs",
+     "bet": "OVER 152.5",
+     "opener": 153.5,
+     "price": 1.87,
+     "book": "fanduel",
+     "p": 0.545,
+     "final": 169.0,
+     "result": "won",
+     "pnl": 87.00000000000001
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "straight",
+     "game": "Tarleton State Texans @ Drake Bulldogs",
+     "bet": "UNDER 146.0",
+     "opener": 145.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.54,
+     "final": 162.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "straight",
+     "game": "St. Thomas Tommies @ LIU Sharks",
+     "bet": "UNDER 150.5",
+     "opener": 149.5,
+     "price": 1.87,
+     "book": "hardrock",
+     "p": 0.531,
+     "final": 149.0,
+     "result": "won",
+     "pnl": 87.00000000000001
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-16",
+    "kind": "parlay",
+    "odds": 2.62,
+    "p_joint": 0.442,
+    "legs": [
+     {
+      "game": "Eastern Kentucky Colonels @ Kent State Golden Flashes",
+      "bet": "OVER 157.5",
+      "opener": 158.5,
+      "odds": 1.87,
+      "main_line": true,
+      "p": 0.608,
+      "final": 114.0,
+      "result": "lost"
+     },
+     {
+      "game": "St. Thomas Tommies @ LIU Sharks",
+      "bet": "UNDER 157.5",
+      "opener": 149.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.726,
+      "final": 149.0,
+      "result": "won"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "straights": [
+    {
+     "date": "2026-11-17",
+     "kind": "straight",
+     "game": "Bryant Bulldogs @ UMass Minutemen",
+     "bet": "OVER 137.5",
+     "opener": 138.5,
+     "price": 1.926,
+     "book": "draftkings",
+     "p": 0.578,
+     "final": 162.0,
+     "result": "won",
+     "pnl": 92.6
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "straight",
+     "game": "Sacred Heart Pioneers @ Providence Friars",
+     "bet": "OVER 151.5",
+     "opener": 152.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.567,
+     "final": 153.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "straight",
+     "game": "Alabama State Hornets @ UC Davis Aggies",
+     "bet": "UNDER 153.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.564,
+     "final": 143.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "straight",
+     "game": "Rider Broncs @ Miami (FL) Hurricanes",
+     "bet": "OVER 148.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.559,
+     "final": 143.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "straight",
+     "game": "Middle Tennessee Blue Raiders @ Georgia Southern Eagles",
+     "bet": "OVER 152.5",
+     "opener": 153.5,
+     "price": 1.87,
+     "book": "betmgm",
+     "p": 0.553,
+     "final": 163.0,
+     "result": "won",
+     "pnl": 87.00000000000001
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-17",
+    "kind": "parlay",
+    "odds": 2.51,
+    "p_joint": 0.459,
+    "legs": [
+     {
+      "game": "Alabama State Hornets @ UC Davis Aggies",
+      "bet": "UNDER 152.5",
+      "opener": 150.5,
+      "odds": 1.76,
+      "main_line": false,
+      "p": 0.623,
+      "final": 143.0,
+      "result": "won"
+     },
+     {
+      "game": "Seattle Redhawks @ California Baptist Lancers",
+      "bet": "UNDER 143.5",
+      "opener": 136.0,
+      "odds": 1.43,
+      "main_line": false,
+      "p": 0.737,
+      "final": 137.0,
+      "result": "won"
+     }
+    ],
+    "result": "won",
+    "pnl": 151.68
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "straights": [
+    {
+     "date": "2026-11-18",
+     "kind": "straight",
+     "game": "Florida Gators @ Houston Cougars",
+     "bet": "UNDER 152.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "caesars",
+     "p": 0.571,
+     "final": 162.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "straight",
+     "game": "Idaho Vandals @ Nevada Wolf Pack",
+     "bet": "OVER 145.5",
+     "opener": 145.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.57,
+     "final": 165.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "straight",
+     "game": "North Carolina Central Eagles @ George Mason Patriots",
+     "bet": "OVER 133.5",
+     "opener": 135.5,
+     "price": 1.952,
+     "book": "betmgm",
+     "p": 0.567,
+     "final": 143.0,
+     "result": "won",
+     "pnl": 95.19999999999999
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "straight",
+     "game": "Detroit Mercy Titans @ Eastern Michigan Eagles",
+     "bet": "OVER 142.5",
+     "opener": 143.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.567,
+     "final": 161.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "straight",
+     "game": "Fresno State Bulldogs @ San Jose State Spartans",
+     "bet": "UNDER 154.5",
+     "opener": 153.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.565,
+     "final": 178.0,
+     "result": "lost",
+     "pnl": -100.0
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-18",
+    "kind": "parlay",
+    "odds": 2.51,
+    "p_joint": 0.475,
+    "legs": [
+     {
+      "game": "Boston University Terriers @ Merrimack Warriors",
+      "bet": "UNDER 144.5",
+      "opener": 137.0,
+      "odds": 1.43,
+      "main_line": false,
+      "p": 0.752,
+      "final": 125.0,
+      "result": "won"
+     },
+     {
+      "game": "Florida Gators @ Houston Cougars",
+      "bet": "UNDER 152.5",
+      "opener": 150.5,
+      "odds": 1.76,
+      "main_line": false,
+      "p": 0.631,
+      "final": 162.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "straights": [
+    {
+     "date": "2026-11-19",
+     "kind": "straight",
+     "game": "Southern Miss Golden Eagles @ Grambling State Tigers",
+     "bet": "UNDER 148.5",
+     "opener": 147.5,
+     "price": 1.87,
+     "book": "bet365",
+     "p": 0.584,
+     "final": 203.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "straight",
+     "game": "Charleston Cougars @ Drake Bulldogs",
+     "bet": "UNDER 158.5",
+     "opener": 158.5,
+     "price": 1.917,
+     "book": "bet_rivers_co",
+     "p": 0.57,
+     "final": 156.0,
+     "result": "won",
+     "pnl": 91.7
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "straight",
+     "game": "Oregon State Beavers @ Oregon Ducks",
+     "bet": "UNDER 164.5",
+     "opener": 164.5,
+     "price": 1.952,
+     "book": "betmgm",
+     "p": 0.568,
+     "final": 153.0,
+     "result": "won",
+     "pnl": 95.19999999999999
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "straight",
+     "game": "Southern Utah Thunderbirds @ Texas Longhorns",
+     "bet": "OVER 156.5",
+     "opener": 157.25,
+     "price": 1.87,
+     "book": "fanduel",
+     "p": 0.559,
+     "final": 160.0,
+     "result": "won",
+     "pnl": 87.00000000000001
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "straight",
+     "game": "West Virginia Mountaineers @ Florida Gators",
+     "bet": "UNDER 149.5",
+     "opener": 149.5,
+     "price": 1.926,
+     "book": "draftkings",
+     "p": 0.555,
+     "final": 157.0,
+     "result": "lost",
+     "pnl": -100.0
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-19",
+    "kind": "parlay",
+    "odds": 2.52,
+    "p_joint": 0.479,
+    "legs": [
+     {
+      "game": "Southern Miss Golden Eagles @ Grambling State Tigers",
+      "bet": "UNDER 151.5",
+      "opener": 147.5,
+      "odds": 1.62,
+      "main_line": false,
+      "p": 0.7,
+      "final": 203.0,
+      "result": "lost"
+     },
+     {
+      "game": "Charleston Cougars @ Drake Bulldogs",
+      "bet": "UNDER 163.5",
+      "opener": 158.5,
+      "odds": 1.56,
+      "main_line": false,
+      "p": 0.684,
+      "final": 156.0,
+      "result": "won"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "straights": [
+    {
+     "date": "2026-11-20",
+     "kind": "straight",
+     "game": "Alabama State Hornets @ Fresno State Bulldogs",
+     "bet": "UNDER 153.0",
+     "opener": 152.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.581,
+     "final": 148.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "straight",
+     "game": "Coastal Carolina Chanticleers @ Tennessee Volunteers",
+     "bet": "OVER 142.5",
+     "opener": 143.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.569,
+     "final": 129.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "straight",
+     "game": "Bellarmine Knights @ Eastern Kentucky Colonels",
+     "bet": "OVER 144.5",
+     "opener": 144.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.568,
+     "final": 155.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "straight",
+     "game": "Loyola Maryland Greyhounds @ Virginia Cavaliers",
+     "bet": "OVER 148.5",
+     "opener": 149.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.567,
+     "final": 164.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "straight",
+     "game": "Delaware Fightin' Blue Hens @ Cal State Northridge Matadors",
+     "bet": "OVER 147.5",
+     "opener": 148.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.56,
+     "final": 189.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-20",
+    "kind": "parlay",
+    "odds": 2.5,
+    "p_joint": 0.469,
+    "legs": [
+     {
+      "game": "Alabama State Hornets @ Fresno State Bulldogs",
+      "bet": "UNDER 160.5",
+      "opener": 152.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.761,
+      "final": 148.0,
+      "result": "won"
+     },
+     {
+      "game": "Mississippi Valley State Delta Devils @ Arkansas Razorbacks",
+      "bet": "OVER 149.5",
+      "opener": 150.75,
+      "odds": 1.79,
+      "main_line": false,
+      "p": 0.616,
+      "final": 140.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "straights": [
+    {
+     "date": "2026-11-21",
+     "kind": "straight",
+     "game": "Valparaiso Beacons @ Troy Trojans",
+     "bet": "OVER 137.5",
+     "opener": 138.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.561,
+     "final": 149.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-21",
+     "kind": "straight",
+     "game": "Southern Illinois Salukis @ East Carolina Pirates",
+     "bet": "UNDER 153.5",
+     "opener": 153.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.561,
+     "final": 154.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-21",
+     "kind": "straight",
+     "game": "New Mexico Lobos @ Wichita State Shockers",
+     "bet": "UNDER 160.5",
+     "opener": 159.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.557,
+     "final": 145.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-21",
+     "kind": "straight",
+     "game": "Bradley Braves @ Pacific Tigers",
+     "bet": "OVER 125.5",
+     "opener": 125.5,
+     "price": 1.952,
+     "book": "hardrock",
+     "p": 0.555,
+     "final": 125.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-21",
+     "kind": "straight",
+     "game": "Northern Illinois Huskies @ Bowling Green Falcons",
+     "bet": "UNDER 149.5",
+     "opener": 148.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.555,
+     "final": 154.0,
+     "result": "lost",
+     "pnl": -100.0
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-21",
+    "kind": "parlay",
+    "odds": 2.52,
+    "p_joint": 0.444,
+    "legs": [
+     {
+      "game": "New Mexico Lobos @ Wichita State Shockers",
+      "bet": "UNDER 163.5",
+      "opener": 159.5,
+      "odds": 1.62,
+      "main_line": false,
+      "p": 0.659,
+      "final": 145.0,
+      "result": "won"
+     },
+     {
+      "game": "Northern Illinois Huskies @ Bowling Green Falcons",
+      "bet": "UNDER 153.5",
+      "opener": 148.5,
+      "odds": 1.56,
+      "main_line": false,
+      "p": 0.674,
+      "final": 154.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "straights": [
+    {
+     "date": "2026-11-22",
+     "kind": "straight",
+     "game": "Delaware Fightin' Blue Hens @ UCLA Bruins",
+     "bet": "OVER 146.5",
+     "opener": 146.5,
+     "price": 1.952,
+     "book": "hardrock",
+     "p": 0.571,
+     "final": 133.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "straight",
+     "game": "San Diego Toreros @ Fordham Rams",
+     "bet": "UNDER 145.5",
+     "opener": 144.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.556,
+     "final": 138.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "straight",
+     "game": "McNeese Cowboys @ Texas State Bobcats",
+     "bet": "UNDER 144.5",
+     "opener": 143.5,
+     "price": 1.952,
+     "book": "betmgm",
+     "p": 0.541,
+     "final": 164.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "straight",
+     "game": "Evansville Purple Aces @ Memphis Tigers",
+     "bet": "UNDER 160.0",
+     "opener": 159.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.54,
+     "final": 144.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "straight",
+     "game": "William & Mary Tribe @ Youngstown State Penguins",
+     "bet": "UNDER 167.0",
+     "opener": 166.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.54,
+     "final": 138.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-22",
+    "kind": "parlay",
+    "odds": 2.53,
+    "p_joint": 0.444,
+    "legs": [
+     {
+      "game": "Delaware Fightin' Blue Hens @ UCLA Bruins",
+      "bet": "OVER 145.5",
+      "opener": 146.5,
+      "odds": 1.81,
+      "main_line": false,
+      "p": 0.595,
+      "final": 133.0,
+      "result": "lost"
+     },
+     {
+      "game": "San Diego Toreros @ Fordham Rams",
+      "bet": "UNDER 152.5",
+      "opener": 144.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.747,
+      "final": 138.0,
+      "result": "won"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "straights": [
+    {
+     "date": "2026-11-23",
+     "kind": "straight",
+     "game": "Washington Huskies @ BYU Cougars",
+     "bet": "UNDER 166.5",
+     "opener": 165.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.561,
+     "final": 160.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "straight",
+     "game": "Mississippi Rebels @ Clemson Tigers",
+     "bet": "UNDER 150.5",
+     "opener": 149.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.561,
+     "final": 144.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "straight",
+     "game": "St. Bonaventure Bonnies @ Appalachian State Mountaineers",
+     "bet": "OVER 133.5",
+     "opener": 133.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.553,
+     "final": 136.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "straight",
+     "game": "Stephen F. Austin Lumberjacks @ Utah Valley Wolverines",
+     "bet": "UNDER 152.5",
+     "opener": 152.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.552,
+     "final": 149.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "straight",
+     "game": "Southern Utah Thunderbirds @ Arkansas State Red Wolves",
+     "bet": "OVER 159.5",
+     "opener": 159.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.55,
+     "final": 206.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-23",
+    "kind": "parlay",
+    "odds": 2.62,
+    "p_joint": 0.45,
+    "legs": [
+     {
+      "game": "Alabama State Hornets @ California Golden Bears",
+      "bet": "UNDER 148.5",
+      "opener": 146.5,
+      "odds": 1.87,
+      "main_line": true,
+      "p": 0.603,
+      "final": 150.0,
+      "result": "lost"
+     },
+     {
+      "game": "Mississippi Rebels @ Clemson Tigers",
+      "bet": "UNDER 157.5",
+      "opener": 149.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.747,
+      "final": 144.0,
+      "result": "won"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "straights": [
+    {
+     "date": "2026-11-24",
+     "kind": "straight",
+     "game": "Washington Huskies @ Clemson Tigers",
+     "bet": "UNDER 154.0",
+     "opener": 153.0,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.579,
+     "final": 127.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "straight",
+     "game": "Belmont Bruins @ Akron Zips",
+     "bet": "OVER 140.5",
+     "opener": 140.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.569,
+     "final": 151.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "straight",
+     "game": "Gardner-Webb Runnin' Bulldogs @ Bowling Green Falcons",
+     "bet": "UNDER 150.0",
+     "opener": 148.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.561,
+     "final": 156.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "straight",
+     "game": "BYU Cougars @ Mississippi Rebels",
+     "bet": "UNDER 160.5",
+     "opener": 160.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.56,
+     "final": 136.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "straight",
+     "game": "New Hampshire Wildcats @ Seton Hall Pirates",
+     "bet": "OVER 127.5",
+     "opener": 128.5,
+     "price": 1.87,
+     "book": "fanduel",
+     "p": 0.557,
+     "final": 100.0,
+     "result": "lost",
+     "pnl": -100.0
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-24",
+    "kind": "parlay",
+    "odds": 2.53,
+    "p_joint": 0.475,
+    "legs": [
+     {
+      "game": "Washington Huskies @ Clemson Tigers",
+      "bet": "UNDER 154.5",
+      "opener": 153.0,
+      "odds": 1.8,
+      "main_line": false,
+      "p": 0.634,
+      "final": 127.0,
+      "result": "won"
+     },
+     {
+      "game": "Boston University Terriers @ Harvard Crimson",
+      "bet": "UNDER 146.5",
+      "opener": 138.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.749,
+      "final": 153.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "straights": [
+    {
+     "date": "2026-11-25",
+     "kind": "straight",
+     "game": "Akron Zips @ Appalachian State Mountaineers",
+     "bet": "OVER 131.5",
+     "opener": 133.0,
+     "price": 1.909,
+     "book": "caesars",
+     "p": 0.568,
+     "final": 142.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "straight",
+     "game": "Memphis Tigers @ Penn State Nittany Lions",
+     "bet": "UNDER 166.5",
+     "opener": 165.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.568,
+     "final": 153.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "straight",
+     "game": "Saint Peter's Peacocks @ Columbia Lions",
+     "bet": "OVER 123.5",
+     "opener": 125.5,
+     "price": 1.87,
+     "book": "betmgm",
+     "p": 0.551,
+     "final": 109.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "straight",
+     "game": "USC Trojans @ South Carolina Gamecocks",
+     "bet": "UNDER 150.5",
+     "opener": 149.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.551,
+     "final": 140.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "straight",
+     "game": "Yale Bulldogs @ Wright State Raiders",
+     "bet": "OVER 136.5",
+     "opener": 138.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.548,
+     "final": 142.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-25",
+    "kind": "parlay",
+    "odds": 2.51,
+    "p_joint": 0.461,
+    "legs": [
+     {
+      "game": "Cal State Bakersfield Roadrunners @ Pepperdine Waves",
+      "bet": "UNDER 166.5",
+      "opener": 160.25,
+      "odds": 1.49,
+      "main_line": false,
+      "p": 0.708,
+      "final": 138.0,
+      "result": "won"
+     },
+     {
+      "game": "Akron Zips @ Appalachian State Mountaineers",
+      "bet": "OVER 130.5",
+      "opener": 133.0,
+      "odds": 1.69,
+      "main_line": false,
+      "p": 0.65,
+      "final": 142.0,
+      "result": "won"
+     }
+    ],
+    "result": "won",
+    "pnl": 151.81
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "straights": [
+    {
+     "date": "2026-11-26",
+     "kind": "straight",
+     "game": "Colorado State Rams @ Clemson Tigers",
+     "bet": "UNDER 153.5",
+     "opener": 153.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.591,
+     "final": 152.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "straight",
+     "game": "Gonzaga Bulldogs @ Baylor Bears",
+     "bet": "UNDER 160.5",
+     "opener": 160.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.55,
+     "final": 136.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "straight",
+     "game": "San Diego State Aztecs @ Maryland Terrapins",
+     "bet": "UNDER 153.5",
+     "opener": 153.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.548,
+     "final": 146.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "straight",
+     "game": "Oregon Ducks @ Texas Tech Red Raiders",
+     "bet": "UNDER 153.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.543,
+     "final": 121.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "straight",
+     "game": "Utah State Aggies @ USC Trojans",
+     "bet": "UNDER 164.5",
+     "opener": 163.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.537,
+     "final": 152.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-26",
+    "kind": "parlay",
+    "odds": 2.52,
+    "p_joint": 0.459,
+    "legs": [
+     {
+      "game": "Colorado State Rams @ Clemson Tigers",
+      "bet": "UNDER 157.5",
+      "opener": 153.5,
+      "odds": 1.62,
+      "main_line": false,
+      "p": 0.69,
+      "final": 152.0,
+      "result": "won"
+     },
+     {
+      "game": "San Diego State Aztecs @ Maryland Terrapins",
+      "bet": "UNDER 158.5",
+      "opener": 153.5,
+      "odds": 1.56,
+      "main_line": false,
+      "p": 0.665,
+      "final": 146.0,
+      "result": "won"
+     }
+    ],
+    "result": "won",
+    "pnl": 152.72
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "straights": [
+    {
+     "date": "2026-11-27",
+     "kind": "straight",
+     "game": "Wichita State Shockers @ Kentucky Wildcats",
+     "bet": "UNDER 159.5",
+     "opener": 159.5,
+     "price": 1.909,
+     "book": "bet365",
+     "p": 0.575,
+     "final": 144.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "straight",
+     "game": "Gonzaga Bulldogs @ Creighton Bluejays",
+     "bet": "UNDER 161.5",
+     "opener": 160.5,
+     "price": 1.87,
+     "book": "draftkings",
+     "p": 0.561,
+     "final": 186.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "straight",
+     "game": "Northeastern Huskies @ Northwestern Wildcats",
+     "bet": "UNDER 150.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "betmgm",
+     "p": 0.555,
+     "final": 126.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "straight",
+     "game": "Fresno State Bulldogs @ South Alabama Jaguars",
+     "bet": "UNDER 148.5",
+     "opener": 147.5,
+     "price": 1.952,
+     "book": "fanduel",
+     "p": 0.55,
+     "final": 142.0,
+     "result": "won",
+     "pnl": 95.19999999999999
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "straight",
+     "game": "Lehigh Mountain Hawks @ UC Santa Barbara Gauchos",
+     "bet": "UNDER 148.0",
+     "opener": 145.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.548,
+     "final": 118.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-27",
+    "kind": "parlay",
+    "odds": 2.5,
+    "p_joint": 0.451,
+    "legs": [
+     {
+      "game": "Bowling Green Falcons @ Indiana Hoosiers",
+      "bet": "UNDER 157.5",
+      "opener": 153.75,
+      "odds": 1.64,
+      "main_line": false,
+      "p": 0.652,
+      "final": 150.0,
+      "result": "won"
+     },
+     {
+      "game": "Texas State Bobcats @ Louisiana Tech Bulldogs",
+      "bet": "UNDER 144.5",
+      "opener": 139.0,
+      "odds": 1.53,
+      "main_line": false,
+      "p": 0.692,
+      "final": 148.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "straights": [
+    {
+     "date": "2026-11-28",
+     "kind": "straight",
+     "game": "San Jose State Spartans @ Utah Valley Wolverines",
+     "bet": "UNDER 156.5",
+     "opener": 155.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.579,
+     "final": 147.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "straight",
+     "game": "Western Illinois Leathernecks @ Coastal Carolina Chanticleers",
+     "bet": "OVER 137.5",
+     "opener": 138.5,
+     "price": 1.917,
+     "book": "draftkings",
+     "p": 0.556,
+     "final": 117.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "straight",
+     "game": "McNeese Cowboys @ Louisiana Ragin' Cajuns",
+     "bet": "UNDER 141.5",
+     "opener": 138.5,
+     "price": 1.87,
+     "book": "draftkings",
+     "p": 0.554,
+     "final": 103.0,
+     "result": "won",
+     "pnl": 87.00000000000001
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "straight",
+     "game": "Princeton Tigers @ St. Thomas Tommies",
+     "bet": "UNDER 146.0",
+     "opener": 143.5,
+     "price": 1.909,
+     "book": "fanatics",
+     "p": 0.544,
+     "final": 153.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "straight",
+     "game": "Morehead State Eagles @ Charleston Southern Buccaneers",
+     "bet": "OVER 147.5",
+     "opener": 147.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.542,
+     "final": 174.0,
+     "result": "won",
+     "pnl": 90.9
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-28",
+    "kind": "parlay",
+    "odds": 2.62,
+    "p_joint": 0.487,
+    "legs": [
+     {
+      "game": "McNeese Cowboys @ Louisiana Ragin' Cajuns",
+      "bet": "UNDER 141.5",
+      "opener": 138.5,
+      "odds": 1.87,
+      "main_line": true,
+      "p": 0.64,
+      "final": 103.0,
+      "result": "won"
+     },
+     {
+      "game": "San Jose State Spartans @ Utah Valley Wolverines",
+      "bet": "UNDER 163.5",
+      "opener": 155.5,
+      "odds": 1.4,
+      "main_line": false,
+      "p": 0.761,
+      "final": 147.0,
+      "result": "won"
+     }
+    ],
+    "result": "won",
+    "pnl": 161.79999999999998
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "straights": [
+    {
+     "date": "2026-11-29",
+     "kind": "straight",
+     "game": "Morehead State Eagles @ East Tennessee State Buccaneers",
+     "bet": "OVER 135.5",
+     "opener": 135.5,
+     "price": 1.952,
+     "book": "caesars",
+     "p": 0.552,
+     "final": 158.0,
+     "result": "won",
+     "pnl": 95.19999999999999
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "straight",
+     "game": "South Dakota State Jackrabbits @ Fresno State Bulldogs",
+     "bet": "UNDER 151.5",
+     "opener": 150.5,
+     "price": 1.909,
+     "book": "draftkings",
+     "p": 0.552,
+     "final": 160.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "straight",
+     "game": "New Hampshire Wildcats @ Holy Cross Crusaders",
+     "bet": "OVER 136.5",
+     "opener": 137.25,
+     "price": 1.87,
+     "book": "betmgm",
+     "p": 0.549,
+     "final": 134.0,
+     "result": "lost",
+     "pnl": -100.0
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "straight",
+     "game": "Memphis Tigers @ Dayton Flyers",
+     "bet": "UNDER 155.5",
+     "opener": 154.5,
+     "price": 1.909,
+     "book": "fanduel",
+     "p": 0.548,
+     "final": 148.0,
+     "result": "won",
+     "pnl": 90.9
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "straight",
+     "game": "Iona Gaels @ Bryant Bulldogs",
+     "bet": "OVER 127.5",
+     "opener": 127.5,
+     "price": 1.917,
+     "book": "bet_rivers_co",
+     "p": 0.542,
+     "final": 155.0,
+     "result": "won",
+     "pnl": 91.7
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-29",
+    "kind": "parlay",
+    "odds": 2.5,
+    "p_joint": 0.435,
+    "legs": [
+     {
+      "game": "New Hampshire Wildcats @ Holy Cross Crusaders",
+      "bet": "OVER 134.5",
+      "opener": 137.25,
+      "odds": 1.67,
+      "main_line": false,
+      "p": 0.63,
+      "final": 134.0,
+      "result": "lost"
+     },
+     {
+      "game": "South Dakota State Jackrabbits @ Fresno State Bulldogs",
+      "bet": "UNDER 156.5",
+      "opener": 150.5,
+      "odds": 1.5,
+      "main_line": false,
+      "p": 0.691,
+      "final": 160.0,
+      "result": "lost"
+     }
+    ],
+    "result": "lost",
+    "pnl": -100.0
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "straights": [
+    {
+     "date": "2026-11-30",
+     "kind": "straight",
+     "game": "Montana State Bobcats @ South Dakota Coyotes",
+     "bet": "UNDER 146.5",
+     "opener": 146.5,
+     "price": 1.943,
+     "book": "draftkings",
+     "p": 0.546,
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0
+    }
+   ],
+   "parlay": {
+    "date": "2026-11-30",
+    "kind": "parlay",
+    "odds": 2.52,
+    "p_joint": 0.428,
+    "legs": [
+     {
+      "game": "Southeast Missouri State Redhawks @ Wichita State Shockers",
+      "bet": "UNDER 156.5",
+      "opener": 151.5,
+      "odds": 1.56,
+      "main_line": false,
+      "p": 0.669,
+      "final": NaN,
+      "result": "pending"
+     },
+     {
+      "game": "Montana State Bobcats @ South Dakota Coyotes",
+      "bet": "UNDER 150.5",
+      "opener": 146.5,
+      "odds": 1.62,
+      "main_line": false,
+      "p": 0.64,
+      "final": NaN,
+      "result": "pending"
+     }
+    ],
+    "result": "pending",
+    "pnl": 0.0
+   }
+  }
+ ]
+}
