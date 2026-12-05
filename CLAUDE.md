@@ -22,3 +22,8 @@
 - With each pick show the opener, the best current line and price, how far the line moved toward (+)
   or against (-) our side, and the model's probability at the current number
   (`scripts/recent_picks.py` does this). Let the user decide whether to take the moved number.
+  "Line now" leaves out books whose feed is not updating (current = opener in 80%+ of the day's games;
+  BetRivers and Hard Rock on 5 Dec 2026).
+- Context for that decision: `reports/line_move_check.md` (2011-26). Picks whose line moved toward us
+  won about 60% at the opener and 53-55% at the closing number (about break-even to +4% at -110), more
+  than the engine's own figure at the moved number.

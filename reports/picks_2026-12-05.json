@@ -14,15 +14,19 @@
      "book": "hardrock",
      "p": 0.551,
      "now_line": 142.5,
-     "now_price": 1.909,
-     "now_book": "hardrock",
-     "now_median": 142.75,
-     "toward_us": 0.25,
+     "now_price": 1.877,
+     "now_book": "bet365",
+     "now_median": 143.0,
+     "toward_us": 0.5,
      "move": "moved toward us",
      "p_now": 0.551,
      "final": NaN,
      "result": "pending",
-     "pnl": 0.0
+     "pnl": 0.0,
+     "stale_books_skipped": [
+      "bet_rivers_co",
+      "hardrock"
+     ]
     },
     {
      "date": "2026-12-05",
@@ -34,15 +38,19 @@
      "book": "draftkings",
      "p": 0.55,
      "now_line": 151.5,
-     "now_price": 1.935,
-     "now_book": "bet_rivers_co",
+     "now_price": 1.917,
+     "now_book": "draftkings",
      "now_median": 151.5,
      "toward_us": 0.0,
      "move": "no move",
      "p_now": 0.55,
      "final": NaN,
      "result": "pending",
-     "pnl": 0.0
+     "pnl": 0.0,
+     "stale_books_skipped": [
+      "bet_rivers_co",
+      "hardrock"
+     ]
     },
     {
      "date": "2026-12-05",
@@ -56,13 +64,17 @@
      "now_line": 144.5,
      "now_price": 1.909,
      "now_book": "betmgm",
-     "now_median": 143.0,
-     "toward_us": 1.5,
+     "now_median": 142.5,
+     "toward_us": 2.0,
      "move": "moved toward us",
      "p_now": 0.542,
      "final": NaN,
      "result": "pending",
-     "pnl": 0.0
+     "pnl": 0.0,
+     "stale_books_skipped": [
+      "bet_rivers_co",
+      "hardrock"
+     ]
     },
     {
      "date": "2026-12-05",
@@ -82,7 +94,11 @@
      "p_now": 0.518,
      "final": NaN,
      "result": "pending",
-     "pnl": 0.0
+     "pnl": 0.0,
+     "stale_books_skipped": [
+      "bet_rivers_co",
+      "hardrock"
+     ]
     },
     {
      "date": "2026-12-05",
@@ -93,16 +109,20 @@
      "price": 1.935,
      "book": "bet_rivers_co",
      "p": 0.541,
-     "now_line": 147.5,
-     "now_price": 1.935,
-     "now_book": "bet_rivers_co",
+     "now_line": 149.0,
+     "now_price": 1.909,
+     "now_book": "fanatics",
      "now_median": 149.5,
      "toward_us": 2.0,
      "move": "moved toward us",
-     "p_now": 0.541,
+     "p_now": 0.493,
      "final": NaN,
      "result": "pending",
-     "pnl": 0.0
+     "pnl": 0.0,
+     "stale_books_skipped": [
+      "bet_rivers_co",
+      "hardrock"
+     ]
     }
    ],
    "parlay": {
@@ -120,13 +140,17 @@
       "p": 0.609,
       "now_median": 135.5,
       "toward_us": 3.0,
-      "now_line": 137.5,
-      "now_price": 1.926,
-      "now_book": "bet_rivers_co",
-      "p_now": 0.507,
+      "now_line": 136.0,
+      "now_price": 1.952,
+      "now_book": "fanatics",
+      "p_now": 0.456,
       "move": "moved toward us",
       "final": NaN,
-      "result": "pending"
+      "result": "pending",
+      "stale_books_skipped": [
+       "bet_rivers_co",
+       "hardrock"
+      ]
      },
      {
       "game": "USC Trojans @ Oregon Ducks",
@@ -135,15 +159,19 @@
       "odds": 1.4,
       "main_line": false,
       "p": 0.728,
-      "now_median": 153.25,
-      "toward_us": -0.75,
+      "now_median": 153.5,
+      "toward_us": -1.0,
       "now_line": 160.5,
       "now_price": NaN,
       "now_book": "",
       "p_now": 0.728,
       "move": "moved against us",
       "final": NaN,
-      "result": "pending"
+      "result": "pending",
+      "stale_books_skipped": [
+       "bet_rivers_co",
+       "hardrock"
+      ]
      }
     ],
     "result": "pending",

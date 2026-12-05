@@ -78,11 +78,27 @@ def side_txt(s):
     return "OVER" if s == 1 else "UNDER"
 
 
-def best_current(books_json, side: int, max_dev: float = 3.0):
-    """(best current line for `side`, its decimal price, book, median current line) across books;
-    the same outlier guard as best_main, around the median current line."""
+STALE_SHARE, STALE_MIN_GAMES = 0.8, 20
+
+
+def stale_books(slate: pd.DataFrame) -> set:
+    """Books whose 'current' total still equals their opener in >= 80% of the day's games (at least 20):
+    on 5 Dec 2026 BetRivers (94%) and Hard Rock (86%) against 22-59% for the other books, i.e. a feed that
+    is not updating. Their current numbers are left out of 'line now'; their openers are still used."""
+    same, tot = {}, {}
+    for bj in slate.get("books_json", []):
+        for name, b in json.loads(bj).items():
+            if b.get("current") is not None:
+                tot[name] = tot.get(name, 0) + 1
+                same[name] = same.get(name, 0) + (b["current"] == b["open"])
+    return {b for b in tot if tot[b] >= STALE_MIN_GAMES and same[b] / tot[b] >= STALE_SHARE}
+
+
+def best_current(books_json, side: int, max_dev: float = 3.0, skip: set = frozenset()):
+    """(best current line for `side`, its decimal price, book, median current line) across books,
+    leaving out `skip` (stale feeds); the same outlier guard as best_main, around the median current line."""
     try:
-        books = json.loads(books_json)
+        books = {k: v for k, v in json.loads(books_json).items() if k not in skip}
     except Exception:  # noqa: BLE001
         return np.nan, np.nan, None, np.nan
     cur = [b.get("current") for b in books.values() if b.get("current") is not None]
@@ -134,6 +150,7 @@ def day_picks(date: str, live: bool):
         return [], None
     if live:
         slate = slate[[(a, h) not in finals for a, h in zip(slate.away_name, slate.home_name)]]
+    skip = stale_books(slate)
     import backtest.odds_cards as OC
     orig, orig_mlp, orig_bl, seen = L.pending_from_sbr, L.main_line_probs, OC.build_legs, {}
 
@@ -164,7 +181,7 @@ def day_picks(date: str, live: bool):
         line, price, book = best_main(r.get("books_json"), side)
         if np.isnan(line):
             line, price, book = r.line, 1 + 100 / 110, None
-        cl, cp, cb, cmed = best_current(r.get("books_json"), side)
+        cl, cp, cb, cmed = best_current(r.get("books_json"), side, skip=skip)
         toward = side * (cmed - r.line) if not np.isnan(cmed) else np.nan
         a, h = r.get("away_name", r.away), r.get("home_name", r.home)
         res = grade(fin(a, h), side, line)
@@ -188,7 +205,7 @@ def day_picks(date: str, live: bool):
             a, h = g.get("away_name", g.away), g.get("home_name", g.home)
             res = grade(fin(a, h), side, line)
             results.append(res)
-            cl, cp, cb, cmed = best_current(g.get("books_json"), side)
+            cl, cp, cb, cmed = best_current(g.get("books_json"), side, skip=skip)
             toward = side * (cmed - float(g.line)) if not np.isnan(cmed) else np.nan
             main = bool(c[f"main_{leg}"])
             # a main-line leg is bet at a real number, so price the best number on offer now; an alternate
@@ -213,6 +230,8 @@ def day_picks(date: str, live: bool):
             res, pnl = "won", UNIT * (np.prod([o for o, _ in live_legs]) - 1)
         parlay = {"date": date, "kind": "parlay", "odds": round(odds, 2), "p_joint": round(float(c.joint_model), 3),
                   "legs": legs, "result": res, "pnl": pnl}
+    for x in straights + (parlay["legs"] if parlay else []):
+        x["stale_books_skipped"] = sorted(skip)
     return straights, parlay
 
 
@@ -233,8 +252,11 @@ def render(D: dict) -> str:
     if now:
         d = now[0]
         out.append(f"## Today ({today})\n")
+        stale = (d["straights"][0].get("stale_books_skipped") if d["straights"] else None) or []
         out.append("Picks are chosen at the opener (P >= 53% there). A pick whose line has since moved toward our side "
-                   "stays on the list; the current number and the model's probability there are shown beside it.\n")
+                   "stays on the list; the current number and the model's probability there are shown beside it."
+                   + (f" Line now leaves out {', '.join(stale)} (current line still at the opener in 80%+ of "
+                      "today's games: a feed that is not updating)." if stale else "") + "\n")
         out.append("| kind | game | bet (at the open) | price | P at open | line now (best) | move | P now |\n"
                    "|---|---|---|---|---|---|---|---|")
         for s in d["straights"]:
