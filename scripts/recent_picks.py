@@ -134,18 +134,23 @@ def day_picks(date: str, live: bool):
         return [], None
     if live:
         slate = slate[[(a, h) not in finals for a, h in zip(slate.away_name, slate.home_name)]]
-    orig, orig_mlp, seen = L.pending_from_sbr, L.main_line_probs, {}
+    import backtest.odds_cards as OC
+    orig, orig_mlp, orig_bl, seen = L.pending_from_sbr, L.main_line_probs, OC.build_legs, {}
 
     def spy(P, cals):                              # keep the locked engine's calibrators (run_card's last call)
         seen["cals"] = cals
         return orig_mlp(P, cals)
 
-    L.pending_from_sbr, L.main_line_probs = (lambda d: slate), spy
+    def spy_legs(P, cals, calm, **kw):             # the first call prices the parlay (card engine)
+        seen.setdefault("card_cals", cals)
+        return orig_bl(P, cals, calm, **kw)
+
+    L.pending_from_sbr, L.main_line_probs, OC.build_legs = (lambda d: slate), spy, spy_legs
     try:
         # parlay from the park-factor engine; R["main"] (straights) is always the locked engine's
         R = L.run_card(date, None, engine="v3", card_engine="venue")
     finally:
-        L.pending_from_sbr, L.main_line_probs = orig, orig_mlp
+        L.pending_from_sbr, L.main_line_probs, OC.build_legs = orig, orig_mlp, orig_bl
     if "error" in R:
         return [], None
     fin = lambda a, h: finals.get((a, h), np.nan)
@@ -183,11 +188,18 @@ def day_picks(date: str, live: bool):
             a, h = g.get("away_name", g.away), g.get("home_name", g.home)
             res = grade(fin(a, h), side, line)
             results.append(res)
-            cmed = best_current(g.get("books_json"), side)[3]
+            cl, cp, cb, cmed = best_current(g.get("books_json"), side)
             toward = side * (cmed - float(g.line)) if not np.isnan(cmed) else np.nan
+            main = bool(c[f"main_{leg}"])
+            # a main-line leg is bet at a real number, so price the best number on offer now; an alternate
+            # line keeps its number (its price moves with the market instead)
+            p_now = (p_at(g, side, cl, seen["card_cals"]) if main and not np.isnan(cl)
+                     else float(c[f"p_{leg}"]) if not main else np.nan)
             legs.append({"game": f"{a} @ {h}", "bet": f"{side_txt(side)} {line:.1f}", "opener": float(g.line),
-                         "odds": round(float(c[f"odds_{leg}"]), 2), "main_line": bool(c[f"main_{leg}"]),
+                         "odds": round(float(c[f"odds_{leg}"]), 2), "main_line": main,
                          "p": round(float(c[f"p_{leg}"]), 3), "now_median": cmed, "toward_us": toward,
+                         "now_line": cl if main else line, "now_price": round(cp, 3) if main and not np.isnan(cp) else np.nan,
+                         "now_book": (cb or "") if main else "", "p_now": round(p_now, 3) if not np.isnan(p_now) else np.nan,
                          "move": move_label(toward), "final": fin(a, h), "result": res})
         odds = float(c.combined_odds)
         live_legs = [(l["odds"], r) for l, r in zip(legs, results) if r != "push"]
@@ -239,9 +251,14 @@ def render(D: dict) -> str:
                 mv = l.get("move", "—")
                 if l.get("toward_us") not in (None, 0) and not np.isnan(l.get("toward_us", np.nan)):
                     mv += f" ({l['toward_us']:+.1f})"
+                if l.get("main_line") and l.get("now_line") is not None:
+                    now_txt = (f"{num(l.get('now_line'), '.1f')} @ {num(l.get('now_price'), '.3f')} "
+                               f"({l.get('now_book') or '—'})")
+                else:
+                    now_txt = f"same alt line (market median {num(l.get('now_median'), '.1f')})"
                 out.append(f"| parlay leg | {l['game']} | {l['bet']} (opener {l['opener']:.1f}) | "
                            f"~{l['odds']:.2f}{'' if l['main_line'] else ' (alt, est.)'} | {l['p']:.1%} | "
-                           f"median {num(l.get('now_median'), '.1f')} | {mv} | — |")
+                           f"{now_txt} | {mv} | {num(l.get('p_now'), '.1%')} |")
             out.append(f"\nParlay: combined ~{p['odds']:.2f}, model chance both win {p['p_joint']:.1%}.\n")
     if not past:
         return "\n".join(out) + "\n"
