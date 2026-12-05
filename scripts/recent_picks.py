@@ -6,8 +6,14 @@ Each past day is rebuilt exactly as it would have been that morning: run_card() 
 before the date as history; the day's games enter as an unplayed slate (their final scores are
 read afterwards only to grade). Stakes: $100 a straight bet, $100 a parlay, no doubling.
 
+Line moves: picks are chosen at the opener and are never dropped because the line moved. Each pick
+also shows the best current line, how far the market moved toward (+) or against (-) our side, and
+the engine's probability at the current number (its distribution around the opener, the move not
+treated as information). A move toward us makes the number you can still get worse, not the pick.
+
 usage: python scripts/recent_picks.py --today 2026-11-30 --days 14 [--shard k/n]
-       python scripts/recent_picks.py --render saved.json        # report from merged shard output
+       python scripts/recent_picks.py --today 2026-12-05 --days 0 --out reports/picks_2026-12-05.json
+       python scripts/recent_picks.py --render saved.json        # report (saved.md) from merged shard output
 """
 from __future__ import annotations
 
@@ -24,7 +30,8 @@ import numpy as np
 import pandas as pd
 
 import models.live_ncaab as L
-from backtest.odds_cards import best_main
+from backtest.odds_cards import american_to_decimal, best_main
+from backtest.wf2 import Z95
 from data import sbr_live
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,9 +59,12 @@ def slate_all(date: str) -> tuple[pd.DataFrame, dict]:
         books = {}
         for o in r["oddsViews"]:
             if o and (o.get("openingLine") or {}).get("total") is not None:
+                cl = o.get("currentLine") or {}
                 books[o["sportsbook"]] = {"open": o["openingLine"]["total"],
                                           "open_over": o["openingLine"].get("overOdds"),
-                                          "open_under": o["openingLine"].get("underOdds")}
+                                          "open_under": o["openingLine"].get("underOdds"),
+                                          "current": cl.get("total"), "current_over": cl.get("overOdds"),
+                                          "current_under": cl.get("underOdds")}
         if not books:
             continue
         rows.append({"home_name": key[1], "away_name": key[0],
@@ -66,6 +76,48 @@ def slate_all(date: str) -> tuple[pd.DataFrame, dict]:
 
 def side_txt(s):
     return "OVER" if s == 1 else "UNDER"
+
+
+def best_current(books_json, side: int, max_dev: float = 3.0):
+    """(best current line for `side`, its decimal price, book, median current line) across books;
+    the same outlier guard as best_main, around the median current line."""
+    try:
+        books = json.loads(books_json)
+    except Exception:  # noqa: BLE001
+        return np.nan, np.nan, None, np.nan
+    cur = [b.get("current") for b in books.values() if b.get("current") is not None]
+    if not cur:
+        return np.nan, np.nan, None, np.nan
+    med = float(np.median(cur))
+    best = None
+    for name, b in books.items():
+        line, price = b.get("current"), b.get("current_over" if side == 1 else "current_under")
+        if line is None or price is None or abs(line - med) > max_dev:
+            continue
+        dec = float(american_to_decimal(price)[0])
+        if np.isnan(dec):
+            continue
+        key = (-line if side == 1 else line, dec)
+        if best is None or key > best[0]:
+            best = (key, float(line), dec, name)
+    return (best[1], best[2], best[3], med) if best else (np.nan, np.nan, None, med)
+
+
+def p_at(r, side: int, line: float, cals) -> float:
+    """The locked engine's win probability for `side` at `line`, from its distribution around the opener
+    (as volume_study.frame prices the best book's line). It does not treat the line move as information."""
+    if np.isnan(line):
+        return np.nan
+    thr = np.ceil(line + 0.5) - 0.5 if side == 1 else np.floor(line - 0.5) + 0.5
+    sm = np.array([side * r.mu / r.sd])
+    sb = np.array([side * (r.line - thr) / r.sd])
+    return float(cals[r.season].prob(sm, sb, z=Z95, side=side)[0][0])
+
+
+def move_label(toward: float) -> str:
+    if np.isnan(toward):
+        return "no current line"
+    return "no move" if toward == 0 else ("moved toward us" if toward > 0 else "moved against us")
 
 
 def grade(final, side, line):
@@ -82,17 +134,24 @@ def day_picks(date: str, live: bool):
         return [], None
     if live:
         slate = slate[[(a, h) not in finals for a, h in zip(slate.away_name, slate.home_name)]]
-    orig = L.pending_from_sbr
-    L.pending_from_sbr = lambda d: slate
+    orig, orig_mlp, seen = L.pending_from_sbr, L.main_line_probs, {}
+
+    def spy(P, cals):                              # keep the locked engine's calibrators (run_card's last call)
+        seen["cals"] = cals
+        return orig_mlp(P, cals)
+
+    L.pending_from_sbr, L.main_line_probs = (lambda d: slate), spy
     try:
         # parlay from the park-factor engine; R["main"] (straights) is always the locked engine's
         R = L.run_card(date, None, engine="v3", card_engine="venue")
     finally:
-        L.pending_from_sbr = orig
+        L.pending_from_sbr, L.main_line_probs = orig, orig_mlp
     if "error" in R:
         return [], None
     fin = lambda a, h: finals.get((a, h), np.nan)
     M = R["main"]
+    # Picks are chosen at the OPENER (P >= 53%), never at the current line: a pick whose line has since moved
+    # toward our side stays on the list, shown with the current number and the probability there.
     S = M[M.eligible & (M.p_best >= FLOOR)].sort_values("p_best", ascending=False).head(TOP)
     straights = []
     for _, r in S.iterrows():
@@ -100,11 +159,17 @@ def day_picks(date: str, live: bool):
         line, price, book = best_main(r.get("books_json"), side)
         if np.isnan(line):
             line, price, book = r.line, 1 + 100 / 110, None
+        cl, cp, cb, cmed = best_current(r.get("books_json"), side)
+        toward = side * (cmed - r.line) if not np.isnan(cmed) else np.nan
         a, h = r.get("away_name", r.away), r.get("home_name", r.home)
         res = grade(fin(a, h), side, line)
         straights.append({"date": date, "kind": "straight", "game": f"{a} @ {h}", "bet": f"{side_txt(side)} {line:.1f}",
                           "opener": r.line, "price": round(price, 3), "book": book or "-110 assumed",
-                          "p": round(float(r.p_best), 3), "final": fin(a, h), "result": res,
+                          "p": round(float(r.p_best), 3),
+                          "now_line": cl, "now_price": round(cp, 3) if not np.isnan(cp) else np.nan, "now_book": cb or "",
+                          "now_median": cmed, "toward_us": toward, "move": move_label(toward),
+                          "p_now": round(p_at(r, side, cl, seen["cals"]), 3) if not np.isnan(cl) else np.nan,
+                          "final": fin(a, h), "result": res,
                           "pnl": {"won": UNIT * (price - 1), "lost": -UNIT}.get(res, 0.0)})
     parlay = None
     C = R["target_card"]
@@ -118,9 +183,12 @@ def day_picks(date: str, live: bool):
             a, h = g.get("away_name", g.away), g.get("home_name", g.home)
             res = grade(fin(a, h), side, line)
             results.append(res)
+            cmed = best_current(g.get("books_json"), side)[3]
+            toward = side * (cmed - float(g.line)) if not np.isnan(cmed) else np.nan
             legs.append({"game": f"{a} @ {h}", "bet": f"{side_txt(side)} {line:.1f}", "opener": float(g.line),
                          "odds": round(float(c[f"odds_{leg}"]), 2), "main_line": bool(c[f"main_{leg}"]),
-                         "p": round(float(c[f"p_{leg}"]), 3), "final": fin(a, h), "result": res})
+                         "p": round(float(c[f"p_{leg}"]), 3), "now_median": cmed, "toward_us": toward,
+                         "move": move_label(toward), "final": fin(a, h), "result": res})
         odds = float(c.combined_odds)
         live_legs = [(l["odds"], r) for l, r in zip(legs, results) if r != "push"]
         if "pending" in results:
@@ -149,18 +217,31 @@ def render(D: dict) -> str:
            "across books) plus the day's 2.5+ parlay (park-factor engine). Each past day was rebuilt from data before "
            f"that date only, then graded on the final score. ${UNIT:.0f} a bet, no doubling. Parlay legs on alternate "
            "lines are priced by the engine's estimate of the book, so parlay payouts are approximate.\n"]
+    num = lambda v, f: "—" if v is None or (isinstance(v, float) and np.isnan(v)) else format(v, f)
     if now:
         d = now[0]
         out.append(f"## Today ({today})\n")
-        out.append("| kind | game | bet | opener | price | model P |\n|---|---|---|---|---|---|")
+        out.append("Picks are chosen at the opener (P >= 53% there). A pick whose line has since moved toward our side "
+                   "stays on the list; the current number and the model's probability there are shown beside it.\n")
+        out.append("| kind | game | bet (at the open) | price | P at open | line now (best) | move | P now |\n"
+                   "|---|---|---|---|---|---|---|---|")
         for s in d["straights"]:
-            out.append(f"| straight | {s['game']} | {s['bet']} | {s['opener']:.1f} | {s['price']:.3f} ({s['book']}) | "
-                       f"{s['p']:.1%} |")
+            now_txt = (f"{num(s.get('now_line'), '.1f')} @ {num(s.get('now_price'), '.3f')} ({s.get('now_book') or '—'})"
+                       if s.get("now_line") is not None else "—")
+            mv = s.get("move", "—")
+            if s.get("toward_us") not in (None, 0) and not np.isnan(s.get("toward_us", np.nan)):
+                mv += f" ({s['toward_us']:+.1f})"
+            out.append(f"| straight | {s['game']} | {s['bet']} | {s['price']:.3f} ({s['book']}) | {s['p']:.1%} | "
+                       f"{now_txt} | {mv} | {num(s.get('p_now'), '.1%')} |")
         if d["parlay"]:
             p = d["parlay"]
             for l in p["legs"]:
-                out.append(f"| parlay leg | {l['game']} | {l['bet']} | {l['opener']:.1f} | "
-                           f"~{l['odds']:.2f}{'' if l['main_line'] else ' (alt, est.)'} | {l['p']:.1%} |")
+                mv = l.get("move", "—")
+                if l.get("toward_us") not in (None, 0) and not np.isnan(l.get("toward_us", np.nan)):
+                    mv += f" ({l['toward_us']:+.1f})"
+                out.append(f"| parlay leg | {l['game']} | {l['bet']} (opener {l['opener']:.1f}) | "
+                           f"~{l['odds']:.2f}{'' if l['main_line'] else ' (alt, est.)'} | {l['p']:.1%} | "
+                           f"median {num(l.get('now_median'), '.1f')} | {mv} | — |")
             out.append(f"\nParlay: combined ~{p['odds']:.2f}, model chance both win {p['p_joint']:.1%}.\n")
     if not past:
         return "\n".join(out) + "\n"
@@ -209,7 +290,7 @@ def main():
     ap.add_argument("--shard", default="0/1", help="k/n: run only every n-th day starting at k (parallel runs)")
     a = ap.parse_args()
     if a.render:
-        md = ROOT / "reports" / "recent_picks.md"
+        md = Path(a.render).with_suffix(".md")
         md.write_text(render(json.loads(Path(a.render).read_text())))
         print(f"wrote {md}")
         return
@@ -230,8 +311,9 @@ def main():
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print(f"wrote {a.out}")
     if n == 1:
-        (ROOT / "reports" / "recent_picks.md").write_text(render(out))
-        print(f"wrote {ROOT / 'reports' / 'recent_picks.md'}")
+        md = Path(a.out).with_suffix(".md")
+        md.write_text(render(out))
+        print(f"wrote {md}")
 
 
 if __name__ == "__main__":
