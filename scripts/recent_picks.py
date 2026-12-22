@@ -248,6 +248,8 @@ def render(D: dict) -> str:
            "across books) plus the day's 2.5+ parlay (park-factor engine). Each past day was rebuilt from data before "
            f"that date only, then graded on the final score. ${UNIT:.0f} a bet, no doubling. Parlay legs on alternate "
            "lines are priced by the engine's estimate of the book, so parlay payouts are approximate.\n"]
+    if D.get("note"):
+        out.append(D["note"] + "\n")
     num = lambda v, f: "—" if v is None or (isinstance(v, float) and np.isnan(v)) else format(v, f)
     if now:
         d = now[0]

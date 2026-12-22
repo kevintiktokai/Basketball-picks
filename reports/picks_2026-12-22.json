@@ -1,0 +1,316 @@
+{
+ "today": "2026-12-22",
+ "note": "**How this card was made.** Asked for: games in the next few hours, any league. The usual odds source (SBR) had no games for today or for Dec 4-15, so openers are DraftKings' only (via ESPN) and the Dec 4-15 results and openers (454 of 548 games) were filled from ESPN; lines now are the best of DraftKings, Bovada and Unibet at about 13:50 UTC. The five straights are the best 5 at the opener among games starting before 4:30 PM ET. No parlay was built.\n\n**Most likely winners this afternoon** (win chance is the market's no-vig estimate, not our model; games priced by at least two sources):\n\n| pick to win | game | league | start | win chance | best price |\n|---|---|---|---|---|---|\n| Bahcesehir Koleji | KK Bosna @ Bahcesehir Koleji | EuroCup | 11:00 AM ET | 96.3% | 1.030 (Bovada) |\n| Miami Florida Hurricanes (W) | Boston College Eagles (W) @ Miami Florida Hurricanes (W) | NCAAW | 12:00 PM ET | 95.8% | 1.025 (DraftKings) |\n| Alba Berlin | BLK Slavia Praha @ Alba Berlin | FIBA Champions League | 2:00 PM ET | 95.3% | 1.040 (Bovada) |\n| Kolossos Rhodes | Rilski Sportist @ Kolossos Rhodes | FIBA Europe Cup | 11:00 AM ET | 95.2% | 1.036 (Bovada) |\n| Virginia Cavaliers (W) | Stony Brook Seawolves (W) @ Virginia Cavaliers (W) | NCAAW | 1:00 PM ET | 94.5% | 1.036 (DraftKings) |\n\n**Also >= 53% at the opener today:** Bryant Bulldogs @ George Mason Patriots OVER 130.5 (56.8%, 7:00 PM ET, now 132.5); Purdue Fort Wayne Mastodons @ Wisconsin Badgers OVER 141.5 (56.0%, 8:00 PM ET, now 142.5); Lehigh Mountain Hawks @ Auburn Tigers OVER 145.5 (55.9%, 8:30 PM ET, now 146.5); Long Island University Sharks @ San Diego State Aztecs OVER 144.5 (54.6%, 6:00 PM ET, now 144.5); Providence Friars @ Villanova Wildcats OVER 143.5 (53.6%, 6:30 PM ET, now 144.5); Pacific Tigers @ Sacramento State Hornets OVER 143.5 (53.5%, 10:00 PM ET, now 144.5); Canisius Golden Griffins @ DePaul Blue Demons OVER 137.5 (53.3%, 8:00 PM ET, now 140.5); Colgate Raiders @ Clemson Tigers OVER 134.5 (53.1%, 2:00 PM ET, now 135.5).",
+ "favourites": [
+  {
+   "team": "Bahcesehir Koleji",
+   "p": 0.9633333333333333,
+   "n": 3,
+   "t": "2026-12-22T16:00:00+00:00",
+   "lg": "EuroCup",
+   "g": "KK Bosna @ Bahcesehir Koleji",
+   "src": {
+    "kambi": 0.973,
+    "bovada": 0.963,
+    "exchange": 0.954
+   },
+   "price": {
+    "kambi": 1.02,
+    "bovada": 1.03,
+    "exchange": 1.03
+   },
+   "best": [
+    1.03,
+    "bovada"
+   ],
+   "sp": {
+    "kambi": -19.5,
+    "bovada": -20.5
+   }
+  },
+  {
+   "team": "Miami Florida Hurricanes (W)",
+   "p": 0.9575,
+   "n": 2,
+   "t": "2026-12-22T17:00:00+00:00",
+   "lg": "NCAAW",
+   "g": "Boston College Eagles (W) @ Miami Florida Hurricanes (W)",
+   "src": {
+    "dk": 0.97,
+    "exchange": 0.945
+   },
+   "price": {
+    "dk": 1.025,
+    "exchange": 1.01
+   },
+   "best": [
+    1.025,
+    "dk"
+   ],
+   "sp": {
+    "kambi": -21.5,
+    "dk": -21.5
+   }
+  },
+  {
+   "team": "Alba Berlin",
+   "p": 0.953,
+   "n": 2,
+   "t": "2026-12-22T19:00:00+00:00",
+   "lg": "FIBA Champions League",
+   "g": "BLK Slavia Praha @ Alba Berlin",
+   "src": {
+    "kambi": 0.984,
+    "bovada": 0.952,
+    "exchange": 0.954
+   },
+   "price": {
+    "kambi": 1.01,
+    "bovada": 1.04,
+    "exchange": 1.03
+   },
+   "best": [
+    1.04,
+    "bovada"
+   ],
+   "sp": {
+    "kambi": -20.5,
+    "bovada": -19.5
+   }
+  },
+  {
+   "team": "Kolossos Rhodes",
+   "p": 0.952,
+   "n": 2,
+   "t": "2026-12-22T16:00:00+00:00",
+   "lg": "FIBA Europe Cup",
+   "g": "Rilski Sportist @ Kolossos Rhodes",
+   "src": {
+    "kambi": 0.983,
+    "bovada": 0.957,
+    "exchange": 0.947
+   },
+   "price": {
+    "kambi": 1.01,
+    "bovada": 1.035714,
+    "exchange": 1.05
+   },
+   "best": [
+    1.035714,
+    "bovada"
+   ],
+   "sp": {
+    "kambi": -18.5,
+    "bovada": -19.5
+   }
+  },
+  {
+   "team": "Virginia Cavaliers (W)",
+   "p": 0.9445,
+   "n": 2,
+   "t": "2026-12-22T18:00:00+00:00",
+   "lg": "NCAAW",
+   "g": "Stony Brook Seawolves (W) @ Virginia Cavaliers (W)",
+   "src": {
+    "dk": 0.959,
+    "exchange": 0.93
+   },
+   "price": {
+    "dk": 1.0357142857142858,
+    "exchange": 1.02
+   },
+   "best": [
+    1.0357142857142858,
+    "dk"
+   ],
+   "sp": {
+    "kambi": -18.5,
+    "dk": -18.5
+   }
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-22",
+   "straights": [
+    {
+     "date": "2026-12-22",
+     "kind": "straight",
+     "game": "Charleston Southern Buccaneers @ IU Indianapolis Jaguars",
+     "start": "2026-12-22T17:00Z",
+     "bet": "OVER 161.5",
+     "opener": 161.5,
+     "price": 1.917,
+     "book": "draftkings",
+     "p": 0.545,
+     "now_line": 162.5,
+     "now_price": 1.909,
+     "now_book": "Bovada",
+     "now_median": 162.5,
+     "toward_us": 1.0,
+     "move": "moved toward us",
+     "p_now": 0.523,
+     "all_books_now": {
+      "DraftKings": [
+       162.5,
+       1.909
+      ],
+      "Bovada": [
+       162.5,
+       1.909
+      ],
+      "Unibet": [
+       162.5,
+       1.88
+      ]
+     },
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0,
+     "stale_books_skipped": []
+    },
+    {
+     "date": "2026-12-22",
+     "kind": "straight",
+     "game": "Coppin State Eagles @ James Madison Dukes",
+     "start": "2026-12-22T20:00Z",
+     "bet": "OVER 138.5",
+     "opener": 138.5,
+     "price": 1.877,
+     "book": "draftkings",
+     "p": 0.544,
+     "now_line": 137.5,
+     "now_price": 1.87,
+     "now_book": "Bovada",
+     "now_median": 138.5,
+     "toward_us": 0.0,
+     "move": "no move",
+     "p_now": 0.57,
+     "all_books_now": {
+      "DraftKings": [
+       138.5,
+       1.952
+      ],
+      "Bovada": [
+       137.5,
+       1.87
+      ],
+      "Unibet": [
+       138.5,
+       1.9
+      ]
+     },
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0,
+     "stale_books_skipped": []
+    },
+    {
+     "date": "2026-12-22",
+     "kind": "straight",
+     "game": "North Carolina Central Eagles @ South Carolina Gamecocks",
+     "start": "2026-12-22T21:00Z",
+     "bet": "OVER 135.5",
+     "opener": 135.5,
+     "price": 1.901,
+     "book": "draftkings",
+     "p": 0.542,
+     "now_line": 136.5,
+     "now_price": 1.935,
+     "now_book": "DraftKings",
+     "now_median": 136.5,
+     "toward_us": 1.0,
+     "move": "moved toward us",
+     "p_now": 0.515,
+     "all_books_now": {
+      "DraftKings": [
+       136.5,
+       1.935
+      ],
+      "Unibet": [
+       136.5,
+       1.88
+      ]
+     },
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0,
+     "stale_books_skipped": []
+    },
+    {
+     "date": "2026-12-22",
+     "kind": "straight",
+     "game": "Sacred Heart Pioneers @ Kentucky Wildcats",
+     "start": "2026-12-22T18:00Z",
+     "bet": "OVER 155.5",
+     "opener": 155.5,
+     "price": 1.917,
+     "book": "draftkings",
+     "p": 0.54,
+     "now_line": 157.5,
+     "now_price": 1.86,
+     "now_book": "Unibet",
+     "now_median": 158.5,
+     "toward_us": 3.0,
+     "move": "moved toward us",
+     "p_now": 0.492,
+     "all_books_now": {
+      "DraftKings": [
+       158.5,
+       1.926
+      ],
+      "Bovada": [
+       158.5,
+       1.909
+      ],
+      "Unibet": [
+       157.5,
+       1.86
+      ]
+     },
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0,
+     "stale_books_skipped": []
+    },
+    {
+     "date": "2026-12-22",
+     "kind": "straight",
+     "game": "Fairfield Stags @ New Hampshire Wildcats",
+     "start": "2026-12-22T18:00Z",
+     "bet": "OVER 136.5",
+     "opener": 136.5,
+     "price": 1.926,
+     "book": "draftkings",
+     "p": 0.537,
+     "now_line": 135.5,
+     "now_price": 1.952,
+     "now_book": "Bovada",
+     "now_median": 135.5,
+     "toward_us": -1.0,
+     "move": "moved against us",
+     "p_now": 0.562,
+     "all_books_now": {
+      "DraftKings": [
+       135.5,
+       1.935
+      ],
+      "Bovada": [
+       135.5,
+       1.952
+      ],
+      "Unibet": [
+       135.5,
+       1.87
+      ]
+     },
+     "final": NaN,
+     "result": "pending",
+     "pnl": 0.0,
+     "stale_books_skipped": []
+    }
+   ],
+   "parlay": null
+  }
+ ]
+}

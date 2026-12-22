@@ -9,8 +9,13 @@
 - Refresh the season's data first:
   `python -c "import sys; sys.path.insert(0, 'scripts'); from predict_cards import update_history; update_history('<date>')"`.
   It skips any saved day older than yesterday, so a day's file saved before its games finished stays
-  stale: delete `data/raw/sbr_live/ncaab/{totals,spread}/<day>.json` for such days before refreshing.
+  stale: move `data/raw/sbr_live/ncaab/{totals,spread}/<day>.json` for such days aside before refreshing, and put
+  them back if the new copy has no games (on 22 Dec 2026 it had none, and the Dec 4-5 openers were lost).
   Finished games are `Final...` and, rarely, `End`.
+- An empty card can mean a blank odds feed, not "no picks". SBR returned pages with no games for Dec 4-15 and Dec 22,
+  2026. Check that today's and recent days' files have rows (`sbr_live._rows(path)`); remove blank ones so they are
+  retried. Fallback used that day: ESPN's scoreboard API (finals, today's DraftKings open and current lines) and its
+  event odds API (past openers). DraftKings' opener was 0.6 points from SBR's median on average (56 games).
 - `data/raw` and `data/processed` are gitignored. In a fresh container run `pip install -r requirements.txt`,
   `python -m data.ncaab_ingest`, then `python -m data.sbr_live fetch` (about an hour at one request a
   second; run it on its own, not in parallel), then the refresh above.
