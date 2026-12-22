@@ -283,7 +283,7 @@ def render(D: dict) -> str:
                 out.append(f"| parlay leg | {l['game']} | {l['bet']} (opener {l['opener']:.1f}) | "
                            f"~{l['odds']:.2f}{'' if l['main_line'] else ' (alt, est.)'} | {l['p']:.1%} | "
                            f"{now_txt} | {mv} | {num(l.get('p_now'), '.1%')} |")
-            out.append(f"\nParlay: combined ~{p['odds']:.2f}, model chance both win {p['p_joint']:.1%}.\n")
+            out.append(f"\nParlay: combined ~{p['odds']:.2f}, chance all legs win {p['p_joint']:.1%}.\n")
     if not past:
         return "\n".join(out) + "\n"
     tot = st.pnl.sum() + (pa.pnl.sum() if len(pa) else 0)

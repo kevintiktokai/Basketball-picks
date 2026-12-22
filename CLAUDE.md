@@ -20,6 +20,18 @@
   `python -m data.ncaab_ingest`, then `python -m data.sbr_live fetch` (about an hour at one request a
   second; run it on its own, not in parallel), then the refresh above.
 
+## Parlays to a target payout (on request)
+
+- Take the day's top 2-3 picks by probability at the **opener** and move each line until the combined price reaches
+  the target. Every leg must be priced at the same book.
+- Chance of landing at the closing number, 2011-26 (`reports/parlay_target_check.md`): 2x 51%, 2.5x 42%, 3x 37%,
+  5x 22-23% (25-29% at the opening numbers). Tell the user that a 5x lands about once in 4-5 tries.
+- Do not re-rank legs by the model's probability at the current number: 5x then landed 18-22%. And do not add a game
+  because the model disagrees with a line that has moved a lot: it does not see the news behind the move. In 2021-26,
+  betting back toward the opener after a 5+ point move, with no pick at the opener, won 42% (430 games).
+- Favorites in leagues the model does not cover: check that the game still matters to the team before giving the pick.
+  On 22 Dec 2026 two 95-96% favorites lost, one of them (Kolossos) already qualified from its group.
+
 ## Line moves (the user's standing preference)
 
 - Choose picks at the **opener**. Never drop or discount a pick because the line moved after the open:
