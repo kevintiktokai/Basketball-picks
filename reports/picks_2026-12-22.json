@@ -1,6 +1,6 @@
 {
  "today": "2026-12-22",
- "note": "**How this card was made.** Asked for: games in the next few hours, any league. The usual odds source (SBR) had no games for today or for Dec 4-15, so openers are DraftKings' only (via ESPN) and the Dec 4-15 results and openers (454 of 548 games) were filled from ESPN; lines now are the best of DraftKings, Bovada and Unibet at about 13:50 UTC. The five straights are the best 5 at the opener among games starting before 4:30 PM ET. The parlay was added at 1:20 PM ET, on request for a 5x payout tonight: the day's top 3 picks at the opener, each at its opening number, priced at Unibet. Its 22% is the hit rate of past parlays built the same way and priced at the closing number (`reports/parlay_target_check.md`), not the product of the legs' model probabilities.\n\n**Most likely winners this afternoon** (win chance is the market's no-vig estimate, not our model; games priced by at least two sources):\n\n| pick to win | game | league | start | win chance | best price |\n|---|---|---|---|---|---|\n| Bahcesehir Koleji | KK Bosna @ Bahcesehir Koleji | EuroCup | 11:00 AM ET | 96.3% | 1.030 (Bovada) |\n| Miami Florida Hurricanes (W) | Boston College Eagles (W) @ Miami Florida Hurricanes (W) | NCAAW | 12:00 PM ET | 95.8% | 1.025 (DraftKings) |\n| Alba Berlin | BLK Slavia Praha @ Alba Berlin | FIBA Champions League | 2:00 PM ET | 95.3% | 1.040 (Bovada) |\n| Kolossos Rhodes | Rilski Sportist @ Kolossos Rhodes | FIBA Europe Cup | 11:00 AM ET | 95.2% | 1.036 (Bovada) |\n| Virginia Cavaliers (W) | Stony Brook Seawolves (W) @ Virginia Cavaliers (W) | NCAAW | 1:00 PM ET | 94.5% | 1.036 (DraftKings) |\n\nResults so far (1:25 PM ET): Bahcesehir lost 93-95 and Kolossos lost 85-86 on a buzzer-beater. Kolossos had already qualified from its group, which was not checked before the pick was given.\n\n**Also >= 53% at the opener today:** Bryant Bulldogs @ George Mason Patriots OVER 130.5 (56.8%, 7:00 PM ET, now 132.5); Purdue Fort Wayne Mastodons @ Wisconsin Badgers OVER 141.5 (56.0%, 8:00 PM ET, now 142.5); Lehigh Mountain Hawks @ Auburn Tigers OVER 145.5 (55.9%, 8:30 PM ET, now 146.5); Long Island University Sharks @ San Diego State Aztecs OVER 144.5 (54.6%, 6:00 PM ET, now 144.5); Providence Friars @ Villanova Wildcats OVER 143.5 (53.6%, 6:30 PM ET, now 144.5); Pacific Tigers @ Sacramento State Hornets OVER 143.5 (53.5%, 10:00 PM ET, now 144.5); Canisius Golden Griffins @ DePaul Blue Demons OVER 137.5 (53.3%, 8:00 PM ET, now 140.5); Colgate Raiders @ Clemson Tigers OVER 134.5 (53.1%, 2:00 PM ET, now 135.5).",
+ "note": "**How this card was made.** Asked for: games in the next few hours, any league. The usual odds source (SBR) had no games for today or for Dec 4-15, so openers are DraftKings' only (via ESPN) and the Dec 4-15 results and openers (454 of 548 games) were filled from ESPN; lines now are the best of DraftKings, Bovada and Unibet at about 13:50 UTC. The five straights are the best 5 at the opener among games starting before 4:30 PM ET. The parlay was added at 1:20 PM ET, on request for a 5x payout tonight: the day's top 3 picks at the opener, each at its opening number, priced at Unibet. Its 22% is the hit rate of past parlays built the same way and priced at the closing number (`reports/parlay_target_check.md`), not the product of the legs' model probabilities.\n\n**Most likely winners this afternoon** (win chance is the market's no-vig estimate, not our model; games priced by at least two sources):\n\n| pick to win | game | league | start | win chance | best price |\n|---|---|---|---|---|---|\n| Bahcesehir Koleji | KK Bosna @ Bahcesehir Koleji | EuroCup | 11:00 AM ET | 96.3% | 1.030 (Bovada) |\n| Miami Florida Hurricanes (W) | Boston College Eagles (W) @ Miami Florida Hurricanes (W) | NCAAW | 12:00 PM ET | 95.8% | 1.025 (DraftKings) |\n| Alba Berlin | BLK Slavia Praha @ Alba Berlin | FIBA Champions League | 2:00 PM ET | 95.3% | 1.040 (Bovada) |\n| Kolossos Rhodes | Rilski Sportist @ Kolossos Rhodes | FIBA Europe Cup | 11:00 AM ET | 95.2% | 1.036 (Bovada) |\n| Virginia Cavaliers (W) | Stony Brook Seawolves (W) @ Virginia Cavaliers (W) | NCAAW | 1:00 PM ET | 94.5% | 1.036 (DraftKings) |\n\nResults: favorites 3-2 ($-190 at $100 each; Bahcesehir lost 93-95, Kolossos 85-86 after it had already qualified from its group). Straights 3-2 at the opener ($+74) and 3-2 at the numbers on offer ($+80). The 5x parlay lost: George Mason 140 and Auburn 149 won, Wisconsin finished at 111.\n\n**Also >= 53% at the opener today:** Bryant Bulldogs @ George Mason Patriots OVER 130.5 (56.8%, 7:00 PM ET, now 132.5); Purdue Fort Wayne Mastodons @ Wisconsin Badgers OVER 141.5 (56.0%, 8:00 PM ET, now 142.5); Lehigh Mountain Hawks @ Auburn Tigers OVER 145.5 (55.9%, 8:30 PM ET, now 146.5); Long Island University Sharks @ San Diego State Aztecs OVER 144.5 (54.6%, 6:00 PM ET, now 144.5); Providence Friars @ Villanova Wildcats OVER 143.5 (53.6%, 6:30 PM ET, now 144.5); Pacific Tigers @ Sacramento State Hornets OVER 143.5 (53.5%, 10:00 PM ET, now 144.5); Canisius Golden Griffins @ DePaul Blue Demons OVER 137.5 (53.3%, 8:00 PM ET, now 140.5); Colgate Raiders @ Clemson Tigers OVER 134.5 (53.1%, 2:00 PM ET, now 135.5).",
  "favourites": [
   {
    "team": "Bahcesehir Koleji",
@@ -53,8 +53,8 @@
     "kambi": -21.5,
     "dk": -21.5
    },
-   "result": "pending",
-   "final": null
+   "result": "won",
+   "final": "86-47"
   },
   {
    "team": "Alba Berlin",
@@ -81,7 +81,7 @@
     "kambi": -20.5,
     "bovada": -19.5
    },
-   "result": "pending",
+   "result": "won",
    "final": null
   },
   {
@@ -135,8 +135,8 @@
     "kambi": -18.5,
     "dk": -18.5
    },
-   "result": "pending",
-   "final": null
+   "result": "won",
+   "final": "75-66"
   }
  ],
  "days": [
@@ -174,10 +174,11 @@
        1.88
       ]
      },
-     "final": NaN,
-     "result": "pending",
-     "pnl": 0.0,
-     "stale_books_skipped": []
+     "final": 176.0,
+     "result": "won",
+     "pnl": 91.7,
+     "stale_books_skipped": [],
+     "result_now_line": "won"
     },
     {
      "date": "2026-12-22",
@@ -210,10 +211,11 @@
        1.9
       ]
      },
-     "final": NaN,
-     "result": "pending",
-     "pnl": 0.0,
-     "stale_books_skipped": []
+     "final": 127.0,
+     "result": "lost",
+     "pnl": -100.0,
+     "stale_books_skipped": [],
+     "result_now_line": "lost"
     },
     {
      "date": "2026-12-22",
@@ -242,10 +244,11 @@
        1.88
       ]
      },
-     "final": NaN,
-     "result": "pending",
-     "pnl": 0.0,
-     "stale_books_skipped": []
+     "final": 160.0,
+     "result": "won",
+     "pnl": 90.1,
+     "stale_books_skipped": [],
+     "result_now_line": "won"
     },
     {
      "date": "2026-12-22",
@@ -278,10 +281,11 @@
        1.86
       ]
      },
-     "final": NaN,
-     "result": "pending",
-     "pnl": 0.0,
-     "stale_books_skipped": []
+     "final": 157.0,
+     "result": "won",
+     "pnl": 91.7,
+     "stale_books_skipped": [],
+     "result_now_line": "lost"
     },
     {
      "date": "2026-12-22",
@@ -314,10 +318,11 @@
        1.87
       ]
      },
-     "final": NaN,
-     "result": "pending",
-     "pnl": 0.0,
-     "stale_books_skipped": []
+     "final": 136.0,
+     "result": "lost",
+     "pnl": -100.0,
+     "stale_books_skipped": [],
+     "result_now_line": "won"
     }
    ],
    "parlay": {
@@ -326,7 +331,7 @@
     "odds": 5.04,
     "p_joint": 0.22,
     "book": "Unibet",
-    "result": "pending",
+    "result": "lost",
     "legs": [
      {
       "game": "Bryant Bulldogs @ George Mason Patriots",
@@ -342,8 +347,8 @@
       "now_book": "Unibet",
       "p_now": 0.568,
       "move": "moved toward us",
-      "final": NaN,
-      "result": "pending",
+      "final": 140.0,
+      "result": "won",
       "stale_books_skipped": []
      },
      {
@@ -360,8 +365,8 @@
       "now_book": "Unibet",
       "p_now": 0.56,
       "move": "moved toward us",
-      "final": NaN,
-      "result": "pending",
+      "final": 111.0,
+      "result": "lost",
       "stale_books_skipped": []
      },
      {
@@ -378,11 +383,12 @@
       "now_book": "Unibet",
       "p_now": 0.559,
       "move": "moved toward us",
-      "final": NaN,
-      "result": "pending",
+      "final": 149.0,
+      "result": "won",
       "stale_books_skipped": []
      }
-    ]
+    ],
+    "pnl": -100.0
    }
   }
  ]

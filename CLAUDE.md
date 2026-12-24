@@ -16,6 +16,9 @@
   2026. Check that today's and recent days' files have rows (`sbr_live._rows(path)`); remove blank ones so they are
   retried. Fallback used that day: ESPN's scoreboard API (finals, today's DraftKings open and current lines) and its
   event odds API (past openers). DraftKings' opener was 0.6 points from SBR's median on average (56 games).
+  On 24 Dec 2026 SBR had games again for Dec 22-23 (86 and 11), but Dec 5, 9 and 14 were still blank.
+- No college games Dec 24-26, 2026 (back Dec 27 with 4, Dec 28 with 36). On such a day say there are no model picks, then,
+  if a top 5 is still wanted, give the biggest market favorites, labelled as such, with how often all five win.
 - `data/raw` and `data/processed` are gitignored. In a fresh container run `pip install -r requirements.txt`,
   `python -m data.ncaab_ingest`, then `python -m data.sbr_live fetch` (about an hour at one request a
   second; run it on its own, not in parallel), then the refresh above.
@@ -31,6 +34,8 @@
   betting back toward the opener after a 5+ point move, with no pick at the opener, won 42% (430 games).
 - Favorites in leagues the model does not cover: check that the game still matters to the team before giving the pick.
   On 22 Dec 2026 two 95-96% favorites lost, one of them (Kolossos) already qualified from its group.
+  Tables with average margins: `booscore.com/zh/league/china-nbl-221` and `/wcba-220` (China), `druga.aba-liga.com/standings/`
+  (ABA 2). The WCBA plays the same pair twice in a row on one court, so check the first result.
 
 ## Line moves (the user's standing preference)
 

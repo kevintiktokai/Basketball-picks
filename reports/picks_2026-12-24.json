@@ -1,0 +1,120 @@
+{
+ "today": "2026-12-24",
+ "note": "**No model picks today.** There are no college games on Dec 24-26 and no NBA games on Dec 24, so the production rule has nothing to choose from. On request for a top 5, these are the biggest market favorites on today's overseas board (Unibet and Bovada, prices at 08:44 UTC). Win chance is the books' average no-vig estimate, not our model, and none of the prices beats it. Elitzur Ramla women (1.001) was left out because it pays nothing.\n\n**Most likely winners today:**\n\n| pick to win | game | league | start | win chance | best price | checked before picking |\n|---|---|---|---|---|---|---|\n| Sichuan (W) | Wuhan @ Sichuan (women) | China WCBA | 6:30 AM ET | 94.3% | 1.050 (Bovada) | 11-3, tied for 2nd; Wuhan 5-9, 1-6 away, four straight losses. Sichuan only won 84-81 on this court on Dec 22 |\n| Al Rayyan | Qatar SC @ Al Rayyan | Qatar League | 12:00 PM ET | 93.8% | 1.050 (Bovada) | last-eight knockout round; 7-1 against 3-5; won 115-97 on Dec 8. One book only |\n| Jiangxi Ganchi | Jiangxi Ganchi @ Yantai Baiyan | China NBL | 6:30 AM ET | 89.9% | 1.090 (Unibet) | three straight wins; Yantai 1-7, losing by 15.5 a game |\n| Shandong Honey Badger | Hubei @ Shandong Honey Badger | China NBL | 6:30 AM ET | 87.7% | 1.133 (Bovada) | 4-4; Hubei 0-8, losing by 12.8 a game |\n| Changsha Wantian Yongs | Jiangsu Yannan Suke (now Chongqing Suke) @ Changsha | China NBL | 6:30 AM ET | 83.9% | 1.170 (Unibet) | 9-0, winning by 14 a game; Chongqing 4-4, just won 94-93 at Guizhou (7-2) |\n\nAll five win about 59% of the time. At $100 each that pays $49; one loss costs $100. No injury news was found for these games, and coverage is thin.",
+ "favourites": [
+  {
+   "team": "Sichuan (W)",
+   "p": 0.9434,
+   "n": 2,
+   "t": "2026-12-24T11:30:00+00:00",
+   "lg": "China WCBA",
+   "g": "Wuhan @ Sichuan (women)",
+   "src": {
+    "kambi": 0.9484,
+    "bovada": 0.9384
+   },
+   "price": {
+    "kambi": 1.04,
+    "bovada": 1.05
+   },
+   "best": [
+    1.05,
+    "bovada"
+   ],
+   "why": "11-3, tied for 2nd; Wuhan 5-9, 1-6 away, four straight losses. Sichuan only won 84-81 on this court on Dec 22",
+   "result": null,
+   "final": null
+  },
+  {
+   "team": "Al Rayyan",
+   "p": 0.9384,
+   "n": 1,
+   "t": "2026-12-24T17:00:00+00:00",
+   "lg": "Qatar League",
+   "g": "Qatar SC @ Al Rayyan",
+   "src": {
+    "bovada": 0.9384
+   },
+   "price": {
+    "bovada": 1.05
+   },
+   "best": [
+    1.05,
+    "bovada"
+   ],
+   "why": "last-eight knockout round; 7-1 against 3-5; won 115-97 on Dec 8. One book only",
+   "result": null,
+   "final": null
+  },
+  {
+   "team": "Jiangxi Ganchi",
+   "p": 0.8994,
+   "n": 2,
+   "t": "2026-12-24T11:30:00+00:00",
+   "lg": "China NBL",
+   "g": "Jiangxi Ganchi @ Yantai Baiyan",
+   "src": {
+    "kambi": 0.8931,
+    "bovada": 0.9057
+   },
+   "price": {
+    "kambi": 1.09,
+    "bovada": 1.083
+   },
+   "best": [
+    1.09,
+    "kambi"
+   ],
+   "why": "three straight wins; Yantai 1-7, losing by 15.5 a game",
+   "result": null,
+   "final": null
+  },
+  {
+   "team": "Shandong Honey Badger",
+   "p": 0.8769,
+   "n": 2,
+   "t": "2026-12-24T11:30:00+00:00",
+   "lg": "China NBL",
+   "g": "Hubei @ Shandong Honey Badger",
+   "src": {
+    "kambi": 0.8923,
+    "bovada": 0.8614
+   },
+   "price": {
+    "kambi": 1.09,
+    "bovada": 1.133
+   },
+   "best": [
+    1.133,
+    "bovada"
+   ],
+   "why": "4-4; Hubei 0-8, losing by 12.8 a game",
+   "result": null,
+   "final": null
+  },
+  {
+   "team": "Changsha Wantian Yongs",
+   "p": 0.8386,
+   "n": 2,
+   "t": "2026-12-24T11:30:00+00:00",
+   "lg": "China NBL",
+   "g": "Jiangsu Yannan Suke (now Chongqing Suke) @ Changsha",
+   "src": {
+    "kambi": 0.8241,
+    "bovada": 0.853
+   },
+   "price": {
+    "kambi": 1.17,
+    "bovada": 1.143
+   },
+   "best": [
+    1.17,
+    "kambi"
+   ],
+   "why": "9-0, winning by 14 a game; Chongqing 4-4, just won 94-93 at Guizhou (7-2)",
+   "result": null,
+   "final": null
+  }
+ ],
+ "days": []
+}
