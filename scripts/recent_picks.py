@@ -74,6 +74,47 @@ def slate_all(date: str) -> tuple[pd.DataFrame, dict]:
     return pd.DataFrame(rows), finals
 
 
+MAX_SNAPSHOT_AGE = pd.Timedelta(hours=2)
+
+
+def _words(name) -> set:
+    """Words of a team name, with 'St' read as 'State' (The Odds API writes 'Norfolk St Spartans')."""
+    w = "".join(ch if ch.isalnum() else " " for ch in str(name).lower().replace("'", "")).split()
+    return {"state" if x == "st" else x for x in w}
+
+
+def _share(a: set, b: set) -> float:
+    return len(a & b) / max(1, min(len(a), len(b)))
+
+
+def odds_api_now(slate: pd.DataFrame) -> pd.DataFrame:
+    """Add tonight's totals from the newest The Odds API snapshot (`python -m data.oddsapi ncaab`, 1 credit) to
+    books_json as current numbers: books SBR and ESPN do not carry, and fresher ones for books they do."""
+    from data import oddsapi
+    p = oddsapi.latest_snapshot(oddsapi.NCAAB)
+    if p is None or slate.empty:
+        return slate
+    age = pd.Timestamp.now(tz="UTC") - pd.to_datetime(Path(p).stem.rsplit("_", 1)[-1], format="%Y%m%dT%H%M%SZ", utc=True)
+    if age > MAX_SNAPSHOT_AGE:
+        print(f"The Odds API snapshot is {age / pd.Timedelta(hours=1):.0f} hours old: not used (python -m data.oddsapi ncaab)")
+        return slate
+    by = [(_words(a), _words(h), t, g) for (a, h, t), g in oddsapi.board(p).groupby(["away_name", "home_name", "start"])]
+    out = []
+    for r in slate.itertuples():
+        books, a, h = json.loads(r.books_json), _words(r.away_name), _words(r.home_name)
+        hit = [g for ga, gh, t, g in by if abs(t - pd.Timestamp(r.start)) < pd.Timedelta(hours=3)
+               and _share(a, ga) > 0.5 and _share(h, gh) > 0.5]
+        if len(hit) == 1:                                       # two candidates: leave the game as it is
+            for name, x in hit[0].groupby("book"):
+                o, u = x[x.side == "over"], x[x.side == "under"]
+                if len(o) == 1 and len(u) == 1 and o.line.iloc[0] == u.line.iloc[0]:
+                    am = lambda d: round((d - 1) * 100) if d >= 2 else round(-100 / (d - 1))
+                    books.setdefault(name, {"open": None, "open_over": None, "open_under": None}).update(
+                        current=float(o.line.iloc[0]), current_over=am(o.price.iloc[0]), current_under=am(u.price.iloc[0]))
+        out.append(json.dumps(books))
+    return slate.assign(books_json=out)
+
+
 def side_txt(s):
     return "OVER" if s == 1 else "UNDER"
 
@@ -149,7 +190,10 @@ def day_picks(date: str, live: bool):
     if slate.empty:
         return [], None
     if live:
-        slate = slate[[(a, h) not in finals for a, h in zip(slate.away_name, slate.home_name)]]
+        slate = slate[pd.to_datetime(slate.start, utc=True) > pd.Timestamp.now(tz="UTC")]    # not under way or over
+        if slate.empty:
+            return [], None
+        slate = odds_api_now(slate)
     skip = stale_books(slate)
     import backtest.odds_cards as OC
     orig, orig_mlp, orig_bl, seen = L.pending_from_sbr, L.main_line_probs, OC.build_legs, {}
@@ -171,6 +215,10 @@ def day_picks(date: str, live: bool):
     if "error" in R:
         return [], None
     fin = lambda a, h: finals.get((a, h), np.nan)
+    starts = {(r.away_name, r.home_name): r.start for r in slate.itertuples()}
+    # books from the slate, not the engine's frame: features are cached by games and openers, so a second run on
+    # the same day gets the first run's current prices back
+    books = {(r.away_name, r.home_name): r.books_json for r in slate.itertuples()}
     M = R["main"]
     # Picks are chosen at the OPENER (P >= 53%), never at the current line: a pick whose line has since moved
     # toward our side stays on the list, shown with the current number and the probability there.
@@ -178,14 +226,14 @@ def day_picks(date: str, live: bool):
     straights = []
     for _, r in S.iterrows():
         side = int(r.best_side)
-        line, price, book = best_main(r.get("books_json"), side)
+        a, h = r.get("away_name", r.away), r.get("home_name", r.home)
+        line, price, book = best_main(books.get((a, h)), side)
         if np.isnan(line):
             line, price, book = r.line, 1 + 100 / 110, None
-        cl, cp, cb, cmed = best_current(r.get("books_json"), side, skip=skip)
+        cl, cp, cb, cmed = best_current(books.get((a, h)), side, skip=skip)
         toward = side * (cmed - r.line) if not np.isnan(cmed) else np.nan
-        a, h = r.get("away_name", r.away), r.get("home_name", r.home)
         res = grade(fin(a, h), side, line)
-        straights.append({"date": date, "kind": "straight", "game": f"{a} @ {h}", "bet": f"{side_txt(side)} {line:.1f}",
+        straights.append({"date": date, "kind": "straight", "game": f"{a} @ {h}", "start": starts.get((a, h)), "bet": f"{side_txt(side)} {line:.1f}",
                           "opener": r.line, "price": round(price, 3), "book": book or "-110 assumed",
                           "p": round(float(r.p_best), 3),
                           "now_line": cl, "now_price": round(cp, 3) if not np.isnan(cp) else np.nan, "now_book": cb or "",
@@ -205,14 +253,14 @@ def day_picks(date: str, live: bool):
             a, h = g.get("away_name", g.away), g.get("home_name", g.home)
             res = grade(fin(a, h), side, line)
             results.append(res)
-            cl, cp, cb, cmed = best_current(g.get("books_json"), side, skip=skip)
+            cl, cp, cb, cmed = best_current(books.get((a, h)), side, skip=skip)
             toward = side * (cmed - float(g.line)) if not np.isnan(cmed) else np.nan
             main = bool(c[f"main_{leg}"])
             # a main-line leg is bet at a real number, so price the best number on offer now; an alternate
             # line keeps its number (its price moves with the market instead)
             p_now = (p_at(g, side, cl, seen["card_cals"]) if main and not np.isnan(cl)
                      else float(c[f"p_{leg}"]) if not main else np.nan)
-            legs.append({"game": f"{a} @ {h}", "bet": f"{side_txt(side)} {line:.1f}", "opener": float(g.line),
+            legs.append({"game": f"{a} @ {h}", "start": starts.get((a, h)), "bet": f"{side_txt(side)} {line:.1f}", "opener": float(g.line),
                          "odds": round(float(c[f"odds_{leg}"]), 2), "main_line": main,
                          "p": round(float(c[f"p_{leg}"]), 3), "now_median": cmed, "toward_us": toward,
                          "now_line": cl if main else line, "now_price": round(cp, 3) if main and not np.isnan(cp) else np.nan,
