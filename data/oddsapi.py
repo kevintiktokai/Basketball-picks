@@ -11,6 +11,7 @@ Every response is kept in data/raw/oddsapi/snapshots/<UTC time>.json, and the cr
 each call in data/raw/oddsapi/usage.json.
 
 usage: python -m data.oddsapi fetch     # one snapshot (2 credits)
+       python -m data.oddsapi ncaab     # tonight's college totals at US books (1 credit)
        python -m data.oddsapi usage     # credits left at the last call
 """
 from __future__ import annotations
@@ -31,6 +32,7 @@ SNAP = RAW / "snapshots"
 BASE = "https://api.the-odds-api.com/v4"
 SPORT = "basketball_euroleague"
 REGIONS = "eu,uk"
+NCAAB = "basketball_ncaab"        # college totals at US books: 1 credit a snapshot
 RESERVE = 10                      # never spend the last credits of the month
 BOOK = {"pinnacle": "pinnacle", "onexbet": "1xbet", "betway": "betway"}
 
@@ -50,15 +52,15 @@ def usage() -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def fetch(sport: str = SPORT) -> Path:
-    """One snapshot of upcoming totals (2 credits). Returns the saved file."""
+def fetch(sport: str = SPORT, regions: str = REGIONS) -> Path:
+    """One snapshot of upcoming totals (1 credit per region). Returns the saved file."""
     key = os.environ.get("THE_ODDS_API_KEY", "").strip()
     if not key:
         raise NoKey("THE_ODDS_API_KEY is not set in this session's environment")
     u = usage()
     if u.get("remaining") is not None and int(u["remaining"]) <= RESERVE:
         raise RuntimeError(f"only {u['remaining']} credits left this month; keeping the reserve of {RESERVE}")
-    q = urllib.parse.urlencode({"apiKey": key, "regions": REGIONS, "markets": "totals", "oddsFormat": "decimal",
+    q = urllib.parse.urlencode({"apiKey": key, "regions": regions, "markets": "totals", "oddsFormat": "decimal",
                                 "dateFormat": "iso"})
     req = urllib.request.Request(f"{BASE}/sports/{sport}/odds?{q}", headers={"User-Agent": "basketball-picks/1.0"})
     try:
@@ -106,8 +108,8 @@ def latest_snapshot(sport: str = SPORT) -> Path | None:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "usage"
-    if cmd == "fetch":
-        p = fetch()
+    if cmd in ("fetch", "ncaab"):
+        p = fetch() if cmd == "fetch" else fetch(NCAAB, "us")
         print(f"saved {p.name}; credits left: {usage().get('remaining')}")
     else:
         print(usage() or "no call made yet")
